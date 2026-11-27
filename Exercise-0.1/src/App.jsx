@@ -1,35 +1,49 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+﻿import ThemeToggle from './components/ThemeToggle'
+import Navigation from './components/Navigation'
+import StateDisplay from './components/StateDisplay'
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App() {
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <div className="app-shell">
+      <header>
+        <div>
+          <p className="eyebrow">UIT-S3T / Exercise 0.1</p>
+          <h1>Evidence Archive</h1>
+          <p>Pure Reducer and Split Context Architecture</p>
+        </div>
+        <ThemeToggle />
+      </header>
+
+      <main>
+        <Navigation />
+        <StateDisplay />
+
+        <section className="panel">
+          <p className="eyebrow">Engineering architecture</p>
+          <h2>Split Context</h2>
+
+          <div className="state-grid">
+            <article>
+              <h3>AppStateContext</h3>
+              <p>Application state subscription.</p>
+            </article>
+
+            <article>
+              <h3>AppDispatchContext</h3>
+              <p>Stable dispatch-only subscription.</p>
+            </article>
+          </div>
+
+          <p>
+            Pure reducer. Immutable updates.
+            External theme synchronization.
+          </p>
+        </section>
+      </main>
+
+      <footer>
+        Lab 5 - Exercise 0.1 | Synthetic demonstration
+      </footer>
+    </div>
   )
 }
-
-export default App

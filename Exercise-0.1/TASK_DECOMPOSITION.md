@@ -10,8 +10,8 @@ Pure useReducer & Split Context.
 | EX01-T04 | Pure reducer | Immutable and deterministic updates | Reducer tests pass; no side effects | PASS | TDD GREEN: reducer and workspace tests passed; lint and build passed |
 | EX01-T05 | Split Context | AppProvider, state context, dispatch context, hooks | Stable dispatch and provider guards | PASS | Context tests verified stable dispatch identity and provider guards |
 | EX01-T06 | Theme synchronization | Effect dependent only on state.theme | Correct dark/light transitions | PASS | Theme state and DOM synchronization tests passed |
-| EX01-T07 | Demonstration UI | ThemeToggle, navigation, state display | Accessible controls work correctly | TODO | Pending |
-| EX01-T08 | Automated testing | Reducer, context, UI, render isolation | All contract tests pass | TODO | Pending |
+| EX01-T07 | Demonstration UI | ThemeToggle, navigation, state display | Accessible controls work correctly | PASS | UI and accessibility tests passed |
+| EX01-T08 | Automated testing | Reducer, context, UI, render isolation | All contract tests pass | PASS | All automated tests including render isolation passed |
 | EX01-T09 | Manual verification | Chrome DevTools and React Profiler | No unexpected renders or console errors | TODO | Pending |
 | EX01-T10 | Final audit | Documentation, lint, tests, build and Git | All acceptance criteria verified | TODO | Pending |
 
@@ -22,7 +22,7 @@ Pure useReducer & Split Context.
 3. test: define pure reducer behavior
 4. feat: implement immutable application reducer
 5. feat: implement split context and theme synchronization
-6. test: verify context isolation and theme behavior
+6. feat: add demonstration UI and verify context isolation
 7. docs: finalize exercise 0.1 verification
 
 ## Completion Rules
@@ -31,6 +31,7 @@ Pure useReducer & Split Context.
 - Record actual AI failures immediately.
 - Keep the exercise within 15 commits.
 - Do not implement Exercise 0.2 or Sprint 1.
+
 
 
 
