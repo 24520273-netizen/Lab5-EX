@@ -1,0 +1,150 @@
+﻿# AI Failure Audit
+
+## Reference
+
+SLIDE 29 - TOP 5 AI HALLUCINATIONS IN LAB 5 FULL-STACK CODE.
+
+Assessment weight: 15%.
+
+## Audit Protocol
+
+Any occurrence of these patterns must be immediately logged into AI_FAILURE_AUDIT.md with root cause, failure prompt, and corrected diff.
+
+Record actual AI-generated failures only.
+Intentional negative tests must be labeled Controlled Reproduction.
+
+## AF-01 - The Reactive Loop WebSocket
+
+Status: NOT OBSERVED
+
+Broken pattern:
+
+```jsx
+useEffect(..., [..., messages])
+```
+
+Root cause:
+Message-dependent subscriptions reconnect whenever messages change.
+
+Approved S3T Standard:
+
+```jsx
+useEffect(..., [roomId, dispatch])
+```
+
+Required cleanup:
+
+- channel.unbind_all()
+- pusher.unsubscribe()
+- pusher.disconnect()
+
+## AF-02 - Deprecated Firebase v8 Namespaces
+
+Status: NOT OBSERVED
+
+Broken patterns:
+
+```js
+firebase.initializeApp()
+firebase.auth().currentUser
+```
+
+Approved S3T Standard:
+
+Firebase v10+ Modular SDK.
+
+```js
+initializeApp()
+getAuth(app)
+```
+
+## AF-03 - Obsolete Mongoose Callbacks
+
+Status: NOT OBSERVED
+
+Broken pattern:
+
+```js
+Reel.findById(id, (err, res) => ...)
+```
+
+Deprecated connection options:
+
+- useNewUrlParser: true
+- useUnifiedTopology: true
+
+Approved S3T Standard:
+
+```js
+await Reel.findById(id)
+```
+
+Use Mongoose 8 and native async error handling.
+
+## AF-04 - Dead UI Dependencies
+
+Status: NOT OBSERVED
+
+Prohibited dependencies:
+
+- react-ticker
+- react-virtualized-legacy
+- Material-UI v4
+- @material-ui/core
+
+Approved S3T Standard:
+
+- Modern CSS
+- HTML5
+- CSS @keyframes marquee
+- Hardware-accelerated animations
+
+## AF-05 - Unguarded Autonomous Agent Execution
+
+Status: NOT OBSERVED
+
+Broken pattern:
+
+A navigator.modelContext tool handler executes a mutating database request without human consent.
+
+Approved S3T Standard:
+
+```js
+await client.requestUserInteraction({ reason })
+```
+
+Never execute a mutation when consent is absent or denied.
+
+## Failure Entry Template
+
+- Failure ID:
+- Exercise:
+- Date:
+- Failure prompt:
+- AI-generated broken code:
+- Observed error:
+- Root cause:
+- Approved S3T code contract:
+- Corrected diff:
+- Verification command:
+- Verification result:
+- Status:
+
+Corrected diff format:
+
+```diff
+- broken implementation
++ corrected implementation
+```
+
+## Observed Failure Log
+
+No actual AI-generated failure has been reported at initialization.
+
+## Additional Rules
+
+Record actual React, JSX, reducer, context, effect, lint and testing failures.
+
+Do not fabricate errors for technologies that have not been implemented.
+
+Exercise 0.1 does not use WebSocket, Firebase, Mongoose or WebMCP.
