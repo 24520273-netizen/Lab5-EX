@@ -58,9 +58,9 @@ existing architecture and behavior.
 |---|---|---|---|
 | S1-T01 | Project inspection | Baseline repository and regression checks verified | PASS |
 | S1-T02 | Sprint contract | Scope, architecture and acceptance criteria documented | PASS |
-| S1-T03 | Dashboard integration | Existing provider and evidence components integrated | TODO |
-| S1-T04 | Dashboard branding | Browser title and main heading match the storyline | TODO |
-| S1-T05 | Visual polish | Responsive esports dashboard with dark and light themes | TODO |
+| S1-T03 | Dashboard integration | Existing provider and evidence components integrated | PASS |
+| S1-T04 | Dashboard branding | Browser title and main heading match the storyline | PASS |
+| S1-T05 | Visual polish | Responsive esports dashboard with dark and light themes | PASS |
 | S1-T06 | Integration testing | Filtering, pagination, theme and dispatch contracts pass | TODO |
 | S1-T07 | Render isolation | ThemeToggle never renders on page shift in Profiler | TODO |
 | S1-T08 | Accessibility | Keyboard, focus, contrast, touch targets and Lighthouse verified | TODO |

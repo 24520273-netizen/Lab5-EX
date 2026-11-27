@@ -1,0 +1,212 @@
+﻿:root,
+:root[data-theme="dark"] {
+  --background: #0b1018;
+  --surface: #151f2e;
+  --secondary: #1c293b;
+  --text: #f1f5f9;
+  --muted: #b0bed1;
+  --border: #64748b;
+  --accent: #fbbf24;
+  --focus: #fbbf24;
+  --accent-ink: #111827;
+  --dashboard-accent: #fbbf24;
+  --dashboard-soft: #302819;
+}
+
+:root[data-theme="light"] {
+  --background: #f1f5f9;
+  --surface: #ffffff;
+  --secondary: #e8eef5;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #64748b;
+  --accent: #92400e;
+  --focus: #92400e;
+  --accent-ink: #ffffff;
+  --dashboard-accent: #92400e;
+  --dashboard-soft: #fef3c7;
+}
+
+.dashboard-shell {
+  width: 100%;
+  max-width: 1440px;
+  min-width: 0;
+  min-height: 100dvh;
+  padding: clamp(16px, 3vw, 40px);
+}
+
+.dashboard-shell .dashboard-header {
+  padding: clamp(16px, 3vw, 28px);
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--dashboard-accent);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.dashboard-brand {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-brand h1 {
+  margin: 4px 0;
+  font-size: clamp(1.4rem, 3.3vw, 2.8rem);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.dashboard-kicker {
+  color: var(--dashboard-accent);
+}
+
+.dashboard-subtitle {
+  margin: 6px 0 0;
+  font-size: 1rem;
+}
+
+.dashboard-shell .theme-toggle {
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.dashboard-intro {
+  padding: clamp(20px, 4vw, 38px);
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.dashboard-intro h2 {
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.demo-notice {
+  display: inline-block;
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--dashboard-soft);
+  color: var(--dashboard-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-summary {
+  margin-bottom: 24px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.summary-card {
+  min-width: 0;
+  padding: clamp(16px, 2.5vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.summary-card dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.summary-card dd {
+  margin: 4px 0 0;
+  color: var(--dashboard-accent);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-shell button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.dashboard-shell button[aria-pressed="true"] {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.dashboard-shell .evidence-container {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.dashboard-shell .evidence-card {
+  background: var(--secondary);
+  border-color: var(--border);
+}
+
+.dashboard-shell .evidence-card h3 {
+  font-weight: 750;
+}
+
+.dashboard-shell .evidence-tag {
+  color: var(--dashboard-accent);
+  font-weight: 700;
+}
+
+.dashboard-shell .evidence-container button[aria-pressed="true"] {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.dashboard-shell button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.dashboard-footer {
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+  .dashboard-shell .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .summary-grid {
+    gap: 8px;
+  }
+
+  .summary-card {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .summary-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .summary-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .summary-card dd {
+    margin: 0;
+  }
+}
