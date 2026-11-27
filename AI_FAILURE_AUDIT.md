@@ -221,3 +221,57 @@ Status: COMPLETED.
 - Set-Content -Encoding utf8 'TASK_DECOMPOSITION.md' $tasks
 + Set-Content -Encoding utf8 'TASK_DECOMPOSITION.md' ($tasks.TrimEnd())
 ```
+
+## EX02-AF-03 - Missing Favicon Resource
+
+- Exercise: 0.2
+- Date: 2026-11-27
+- Failure prompt: Implement and verify the responsive evidence interface.
+- Observed failure: Browser requested favicon.ico and received HTTP 404.
+- Root cause: The application had no available default favicon resource or explicit valid favicon link.
+- Corrected contract: Provide a local SVG favicon and reference it from index.html.
+- Verification: Production build passed and browser console was checked after a hard reload.
+- Correction commit: ac13da5
+- Status: RESOLVED.
+
+### Corrected Diff
+
+```diff
++ <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+```
+
+Added public/favicon.svg as the referenced local resource.
+
+## Exercise 0.2 - Final Audit
+
+### Controlled Reproduction - TDD RED
+
+- Initial result: 37 passed, 28 expected failures.
+- Cause: Intentional placeholders for filtering, pagination
+  and evidence reducer actions.
+- Correction: Implemented pure derived calculations
+  and immutable reducer actions.
+- TDD GREEN result: 65/65 tests passed.
+- Classification: Controlled Reproduction, not AI hallucination.
+
+### Engineering Verification
+
+- Final Exercise 0.2 tests: 76/76 passed.
+- Original Exercise 0.1 regression: 26/26 passed.
+- ESLint and production builds passed.
+- Stable evidence identifiers verified.
+- Zero-effect derived filtering and pagination verified.
+- Container queries produced one, two and three columns
+  without changing viewport width.
+- Nine touch targets satisfied the 44x44px contract.
+- Lighthouse Accessibility: 100/100, user reported.
+- ThemeToggle did not render in three inspected Profiler commits.
+
+### Mandatory Hallucination Categories
+
+AF-01 through AF-05 remain NOT OBSERVED for Exercise 0.2.
+
+Actual exercise-specific failures are recorded separately.
+No failures or verification evidence were fabricated.
+
+Status: COMPLETED.
