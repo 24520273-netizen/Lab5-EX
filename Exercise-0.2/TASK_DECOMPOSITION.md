@@ -16,8 +16,8 @@ Zero-Effect Pagination & Container Queries.
 | Task ID | Objective | Requirements | Acceptance Criteria | Status | Verification Evidence |
 |---|---|---|---|---|---|
 | EX02-T01 | Existing project inspection | Preserve Exercise 0.1 and governance | Baseline and inherited workspace checks pass | PASS | Original baseline: 26 tests passed; inherited workspace lint, tests and build passed |
-| EX02-T02 | Evidence data contract | Synthetic array with unique stable IDs | Valid dataset and stable identifiers | TODO | Pending |
-| EX02-T03 | Derived state tests | Filtering, pagination and boundaries | Expected TDD failures verified | TODO | Pending |
+| EX02-T02 | Evidence data contract | Synthetic array with unique stable IDs | Valid dataset and stable identifiers | PASS | Four dataset tests passed |
+| EX02-T03 | Derived state tests | Filtering, pagination and boundaries | Expected TDD failures verified | PASS | TDD RED: 37 passed and 28 expected failures; inherited tests passed |
 | EX02-T04 | Derived state and reducer | Pure actions and immutable updates | All state and pagination tests pass | TODO | Pending |
 | EX02-T05 | Evidence components | EvidenceGrid, EvidenceCard, filters and pagination controls | Correct rendering and interaction | TODO | Pending |
 | EX02-T06 | Responsive layout | 100dvh, container-type, @container and cqi | Responsive grid without overflow | TODO | Pending |
@@ -153,4 +153,5 @@ Exercise 0.2 only.
 
 Sprint 1 and later exercises are not included.
 Maximum of 15 new commits.
+
 
