@@ -5,7 +5,7 @@
 | Milestone | Status |
 |---|---|
 | Exercise 0.1: Pure useReducer & Split Context | PASS |
-| Exercise 0.2: Zero-Effect Pagination & Container Queries | TODO |
+| Exercise 0.2: Zero-Effect Pagination & Container Queries | IN PROGRESS |
 | Sprint 1: Evidence Dashboard Shell | TODO |
 | Exercise 1.1: 60fps Vertical Reels & IntersectionObserver | TODO |
 | Exercise 1.2: Express 5 & Mongoose 8 Atomic $inc | TODO |
@@ -25,7 +25,7 @@
 
 ## Current Task Decomposition
 
-See Exercise-0.1/TASK_DECOMPOSITION.md.
+See Exercise-0.2/TASK_DECOMPOSITION.md for current tasks. See Exercise-0.1/TASK_DECOMPOSITION.md for completed tasks.
 
 ## Scope
 
@@ -34,3 +34,4 @@ See Exercise-0.1/TASK_DECOMPOSITION.md.
 - Do not implement homework.
 - Sprint 1 requires at least two independent atomic commits.
 - Exercise 0.1 commits do not count toward Sprint 1.
+
