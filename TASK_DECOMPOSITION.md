@@ -6,7 +6,7 @@
 |---|---|
 | Exercise 0.1: Pure useReducer & Split Context | PASS |
 | Exercise 0.2: Zero-Effect Pagination & Container Queries | IN PROGRESS |
-| Sprint 1: Evidence Dashboard Shell | TODO |
+| Sprint 1: Evidence Dashboard Shell | IN PROGRESS |
 | Exercise 1.1: 60fps Vertical Reels & IntersectionObserver | TODO |
 | Exercise 1.2: Express 5 & Mongoose 8 Atomic $inc | TODO |
 | Sprint 2: Handcam POV Reels & Atomic Petition Counter | TODO |
@@ -35,3 +35,21 @@ See Exercise-0.2/TASK_DECOMPOSITION.md for current tasks. See Exercise-0.1/TASK_
 - Sprint 1 requires at least two independent atomic commits.
 - Exercise 0.1 commits do not count toward Sprint 1.
 
+## Sprint 1 - Integration Plan
+
+Status: IN PROGRESS.
+
+Detailed tasks: Sprint-1/TASK_DECOMPOSITION.md.
+
+Baseline: ad589e5, 14 repository commits.
+
+Sprint milestones:
+
+- Project Inspection and Sprint Contract.
+- Dashboard Integration and Visual Polish.
+- Integration Testing and Render Isolation.
+- Final Verification and Documentation.
+
+Target: four new atomic Git commits.
+
+Exercise 0.1 and Exercise 0.2 must remain unchanged.
