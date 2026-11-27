@@ -12,6 +12,7 @@ of Information Technology.
 | Exercise | Status |
 |---|---|
 | Exercise 0.1 - Pure useReducer & Split Context | PASS |
+| Sprint 1 - Justice Evidence Dashboard Shell | PASS |
 | Remaining exercises and sprints | TODO |
 
 ## Completed Features
@@ -59,3 +60,23 @@ Exercise 0.2, Sprint 1 and subsequent milestones
 have not been implemented.
 
 No homework is included.
+
+## Sprint 1 - Justice Evidence Dashboard
+
+#JusticeForHimassTanVuu - Technical Evidence Archive.
+
+- Integrated Exercise 0.1 and Exercise 0.2.
+- Responsive dark and light dashboard themes.
+- Zero-effect filtering and pagination.
+- Stable dispatch and render isolation.
+- 80 automated tests passed.
+- Lighthouse Accessibility: 100/100.
+- React DevTools Profiler verification completed.
+
+Development:
+
+    cd Sprint-1
+    npm.cmd ci
+    npm.cmd run dev
+
+Exercise 1.1 and subsequent milestones remain pending.

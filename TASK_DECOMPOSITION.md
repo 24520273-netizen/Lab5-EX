@@ -6,7 +6,7 @@
 |---|---|
 | Exercise 0.1: Pure useReducer & Split Context | PASS |
 | Exercise 0.2: Zero-Effect Pagination & Container Queries | IN PROGRESS |
-| Sprint 1: Evidence Dashboard Shell | IN PROGRESS |
+| Sprint 1: Evidence Dashboard Shell | PASS |
 | Exercise 1.1: 60fps Vertical Reels & IntersectionObserver | TODO |
 | Exercise 1.2: Express 5 & Mongoose 8 Atomic $inc | TODO |
 | Sprint 2: Handcam POV Reels & Atomic Petition Counter | TODO |
@@ -37,7 +37,7 @@ See Exercise-0.2/TASK_DECOMPOSITION.md for current tasks. See Exercise-0.1/TASK_
 
 ## Sprint 1 - Integration Plan
 
-Status: IN PROGRESS.
+Status: PASS.
 
 Detailed tasks: Sprint-1/TASK_DECOMPOSITION.md.
 
