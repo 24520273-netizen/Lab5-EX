@@ -61,10 +61,10 @@ existing architecture and behavior.
 | S1-T03 | Dashboard integration | Existing provider and evidence components integrated | PASS |
 | S1-T04 | Dashboard branding | Browser title and main heading match the storyline | PASS |
 | S1-T05 | Visual polish | Responsive esports dashboard with dark and light themes | PASS |
-| S1-T06 | Integration testing | Filtering, pagination, theme and dispatch contracts pass | TODO |
-| S1-T07 | Render isolation | ThemeToggle never renders on page shift in Profiler | TODO |
-| S1-T08 | Accessibility | Keyboard, focus, contrast, touch targets and Lighthouse verified | TODO |
-| S1-T09 | Responsive verification | No overflow at 375px, 768px and 1440px | TODO |
+| S1-T06 | Integration testing | Filtering, pagination, theme and dispatch contracts pass | PASS |
+| S1-T07 | Render isolation | ThemeToggle never renders on page shift in Profiler | PASS |
+| S1-T08 | Accessibility | Keyboard, focus, contrast, touch targets and Lighthouse verified | PASS |
+| S1-T09 | Responsive verification | No overflow at 375px, 768px and 1440px | PASS |
 | S1-T10 | Final verification | Lint, tests, build and browser console verified | TODO |
 | S1-T11 | Governance audit | README, task decomposition and AI failure audit updated | TODO |
 | S1-T12 | Git verification | At least two atomic commits and clean working tree | TODO |
