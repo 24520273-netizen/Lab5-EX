@@ -21,7 +21,7 @@ Zero-Effect Pagination & Container Queries.
 | EX02-T04 | Derived state and reducer | Pure actions and immutable updates | All state and pagination tests pass | PASS | Derived pagination, filtering, reducer and inherited regression tests passed |
 | EX02-T05 | Evidence components | EvidenceGrid, EvidenceCard, filters and pagination controls | Correct rendering and interaction | PASS | Component tests passed; filtering, pagination, empty state and theme regression verified |
 | EX02-T06 | Responsive layout | 100dvh, container-type, @container and cqi | Responsive grid without overflow | PASS | Desktop and mobile verified; no overflow at 375px; container widths 338, 638 and 898px produced 1, 2 and 3 columns at a fixed 1280px viewport |
-| EX02-T07 | Accessibility and isolation | 44x44px targets, keyboard support and stable dispatch | Accessible controls and verified render isolation | TODO | Pending |
+| EX02-T07 | Accessibility and isolation | 44x44px targets, keyboard support and stable dispatch | Accessible controls and verified render isolation | PASS | Lighthouse Accessibility 100; nine touch targets passed; keyboard tests passed; ThemeToggle did not render in three Profiler commits |
 | EX02-T08 | Final verification | Regression tests, browser checks and audit | All acceptance criteria verified | TODO | Pending |
 
 ## Application State Contract
