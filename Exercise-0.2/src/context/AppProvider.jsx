@@ -5,10 +5,10 @@ import {
   AppDispatchContext,
 } from './AppContext'
 
-export function AppProvider({ children }) {
+export function AppProvider({ children, initialAppState = initialState }) {
   const [state, dispatch] = useReducer(
     appReducer,
-    initialState
+    initialAppState
   )
 
   useEffect(() => {

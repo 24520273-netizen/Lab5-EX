@@ -1,4 +1,5 @@
-﻿import ThemeToggle from './components/ThemeToggle'
+﻿import { EvidenceGrid } from './components/EvidenceGrid'
+import ThemeToggle from './components/ThemeToggle'
 import Navigation from './components/Navigation'
 import StateDisplay from './components/StateDisplay'
 
@@ -7,7 +8,7 @@ export default function App() {
     <div className="app-shell">
       <header>
         <div>
-          <p className="eyebrow">UIT-S3T / Exercise 0.1</p>
+          <p className="eyebrow">UIT-S3T / Exercise 0.2</p>
           <h1>Evidence Archive</h1>
           <p>Pure Reducer and Split Context Architecture</p>
         </div>
@@ -17,6 +18,7 @@ export default function App() {
       <main>
         <Navigation />
         <StateDisplay />
+        <EvidenceGrid />
 
         <section className="panel">
           <p className="eyebrow">Engineering architecture</p>
@@ -42,7 +44,7 @@ export default function App() {
       </main>
 
       <footer>
-        Lab 5 - Exercise 0.1 | Synthetic demonstration
+        Lab 5 - Exercise 0.2 | Synthetic demonstration
       </footer>
     </div>
   )

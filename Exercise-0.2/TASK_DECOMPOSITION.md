@@ -19,7 +19,7 @@ Zero-Effect Pagination & Container Queries.
 | EX02-T02 | Evidence data contract | Synthetic array with unique stable IDs | Valid dataset and stable identifiers | PASS | Four dataset tests passed |
 | EX02-T03 | Derived state tests | Filtering, pagination and boundaries | Expected TDD failures verified | PASS | TDD RED: 37 passed and 28 expected failures; inherited tests passed |
 | EX02-T04 | Derived state and reducer | Pure actions and immutable updates | All state and pagination tests pass | PASS | Derived pagination, filtering, reducer and inherited regression tests passed |
-| EX02-T05 | Evidence components | EvidenceGrid, EvidenceCard, filters and pagination controls | Correct rendering and interaction | TODO | Pending |
+| EX02-T05 | Evidence components | EvidenceGrid, EvidenceCard, filters and pagination controls | Correct rendering and interaction | PASS | Component tests passed; filtering, pagination, empty state and theme regression verified |
 | EX02-T06 | Responsive layout | 100dvh, container-type, @container and cqi | Responsive grid without overflow | TODO | Pending |
 | EX02-T07 | Accessibility and isolation | 44x44px targets, keyboard support and stable dispatch | Accessible controls and verified render isolation | TODO | Pending |
 | EX02-T08 | Final verification | Regression tests, browser checks and audit | All acceptance criteria verified | TODO | Pending |

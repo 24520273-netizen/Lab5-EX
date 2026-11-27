@@ -176,3 +176,48 @@ Exercise 0.1 does not use WebSocket, Firebase, Mongoose or WebMCP.
 - Environment ignore rules and tracked credential filenames checked.
 
 Status: COMPLETED.
+
+## EX02-AF-02 - Duplicate Banner Landmark Regression
+
+- Exercise: 0.2
+- Date: 2026-11-27
+- Failure prompt: Implement EvidenceGrid and integrate it into the existing application without breaking inherited tests.
+- AI-generated broken snippet: <header className="evidence-toolbar">
+- Observed failure: TestingLibraryElementError - Found multiple elements with the role "banner".
+- Initial test result: 64 passed, 1 failed.
+- Root cause: React Testing Library matched both the application header and the evidence toolbar as banner elements.
+- Corrected code contract: Preserve the application banner and use a non-landmark container for the evidence toolbar.
+- Verification command: npm.cmd run test
+- Verification result: All 65 regression tests passed after correction.
+- Classification: AI-generated accessibility regression.
+- Status: RESOLVED.
+
+### Corrected Diff
+
+```diff
+- <header className="evidence-toolbar">
++ <div className="evidence-toolbar">
+
+- </header>
++ </div>
+```
+
+## EX02-AF-01 - Documentation Script Whitespace Failure
+
+- Exercise: 0.2
+- Date: 2026-11-27
+- Failure prompt: Implement derived evidence state and update task verification.
+- Observed failure: git diff --check returned a non-zero exit code.
+- Root cause: Likely an extra trailing blank line introduced by Set-Content. Exact whitespace diagnostics were not supplied.
+- Corrected contract: Normalize trailing whitespace before writing Markdown.
+- Verification command: git diff --check
+- Verification result: Correction confirmed by user and commit d7b39b9.
+- Classification: AI-generated documentation script failure.
+- Status: RESOLVED.
+
+### Corrected Diff
+
+```diff
+- Set-Content -Encoding utf8 'TASK_DECOMPOSITION.md' $tasks
++ Set-Content -Encoding utf8 'TASK_DECOMPOSITION.md' ($tasks.TrimEnd())
+```
