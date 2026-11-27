@@ -6,7 +6,7 @@ Pure useReducer & Split Context.
 |---|---|---|---|---|---|
 | EX01-T01 | Workspace initialization | React 19, Vite, Git, Vitest, RTL | Lint, baseline test and build pass | PASS | Required documents, lint, baseline test and build verified |
 | EX01-T02 | Governance | Project rules, roadmap, AI audit, README | Required documents and five audit categories exist | PASS | Required documents, lint, baseline test and build verified |
-| EX01-T03 | Reducer contract | Initial state, theme and tab actions | Expected failure verified | TODO | Pending |
+| EX01-T03 | Reducer contract | Initial state, theme and tab actions | Expected failure verified | PASS | TDD RED: 7 passed, 4 expected failures; lint and build passed |
 | EX01-T04 | Pure reducer | Immutable and deterministic updates | Reducer tests pass; no side effects | TODO | Pending |
 | EX01-T05 | Split Context | AppProvider, state context, dispatch context, hooks | Stable dispatch and provider guards | TODO | Pending |
 | EX01-T06 | Theme synchronization | Effect dependent only on state.theme | Correct dark/light transitions | TODO | Pending |
@@ -31,4 +31,5 @@ Pure useReducer & Split Context.
 - Record actual AI failures immediately.
 - Keep the exercise within 15 commits.
 - Do not implement Exercise 0.2 or Sprint 1.
+
 
