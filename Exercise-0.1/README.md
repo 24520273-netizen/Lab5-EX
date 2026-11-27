@@ -1,23 +1,59 @@
 ﻿# Exercise 0.1 - Pure useReducer & Split Context
 
-## Objective
+## Status
 
-Replace monolithic state management with a pure reducer and separate state and dispatch contexts.
+PASS - Completed.
+
+## Implemented Features
+
+- Pure and deterministic application reducer.
+- Immutable state transitions.
+- Separate AppStateContext and AppDispatchContext.
+- Stable dispatch identity.
+- Custom hooks with missing-provider guards.
+- Dark and light theme switching.
+- External DOM synchronization using useEffect.
+- Accessible navigation and state display.
+- Dispatch-only component render isolation.
+
+## Engineering Verification
+
+- Reducer contract tests passed.
+- Context and theme synchronization tests passed.
+- UI and render isolation tests passed.
+- ESLint passed.
+- Production build passed.
+- Manual browser verification completed.
+
+## React DevTools Profiler
+
+Three tab-switching render commits were inspected.
+
+ThemeToggle did not re-render in any of the three commits.
+Navigation and StateDisplay updated as expected.
+
+ThemeToggle subscribes only to AppDispatchContext and uses
+memo to protect against unnecessary parent-driven rendering.
 
 ## Development
 
     npm.cmd install
     npm.cmd run dev
 
-## Verification
+## Automated Verification
 
     npm.cmd run lint
     npm.cmd run test
     npm.cmd run build
 
-## Status
+## AI Failure Audit
 
-IN PROGRESS.
+See ../AI_FAILURE_AUDIT.md.
 
-See TASK_DECOMPOSITION.md for detailed progress.
-See the repository root for shared project rules and AI failure audit.
+## Scope
+
+This exercise establishes the foundation for Exercise 0.2
+and Sprint 1.
+
+Pagination, video reels, database integration, WebSockets
+and WebMCP are outside the current scope.

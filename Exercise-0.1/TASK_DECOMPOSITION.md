@@ -12,8 +12,8 @@ Pure useReducer & Split Context.
 | EX01-T06 | Theme synchronization | Effect dependent only on state.theme | Correct dark/light transitions | PASS | Theme state and DOM synchronization tests passed |
 | EX01-T07 | Demonstration UI | ThemeToggle, navigation, state display | Accessible controls work correctly | PASS | UI and accessibility tests passed |
 | EX01-T08 | Automated testing | Reducer, context, UI, render isolation | All contract tests pass | PASS | All automated tests including render isolation passed |
-| EX01-T09 | Manual verification | Chrome DevTools and React Profiler | No unexpected renders or console errors | TODO | Pending |
-| EX01-T10 | Final audit | Documentation, lint, tests, build and Git | All acceptance criteria verified | TODO | Pending |
+| EX01-T09 | Manual verification | Chrome DevTools and React Profiler | No unexpected renders or console errors | PASS | Theme and navigation verified; ThemeToggle did not re-render across three Profiler commits |
+| EX01-T10 | Final audit | Documentation, lint, tests, build and Git | All acceptance criteria verified | PASS | Final automated checks passed; audit and documentation completed |
 
 ## Commit Plan
 
@@ -31,8 +31,3 @@ Pure useReducer & Split Context.
 - Record actual AI failures immediately.
 - Keep the exercise within 15 commits.
 - Do not implement Exercise 0.2 or Sprint 1.
-
-
-
-
-

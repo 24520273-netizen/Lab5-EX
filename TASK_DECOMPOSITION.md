@@ -4,7 +4,7 @@
 
 | Milestone | Status |
 |---|---|
-| Exercise 0.1: Pure useReducer & Split Context | IN PROGRESS |
+| Exercise 0.1: Pure useReducer & Split Context | PASS |
 | Exercise 0.2: Zero-Effect Pagination & Container Queries | TODO |
 | Sprint 1: Evidence Dashboard Shell | TODO |
 | Exercise 1.1: 60fps Vertical Reels & IntersectionObserver | TODO |

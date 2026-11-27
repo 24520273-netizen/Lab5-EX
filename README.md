@@ -4,50 +4,58 @@ Pure Reducer Architecture, Short-Video Reels, Real-Time & Agentic Web.
 
 ## Overview
 
-Web Development laboratory exercises at the University of Information Technology.
+Web Development laboratory exercises at the University
+of Information Technology.
 
-## Current Exercise
+## Progress
 
-Exercise 0.1: Pure useReducer & Split Context.
+| Exercise | Status |
+|---|---|
+| Exercise 0.1 - Pure useReducer & Split Context | PASS |
+| Remaining exercises and sprints | TODO |
 
-Status: IN PROGRESS.
+## Completed Features
 
-## Repository Structure
-
-- Exercise-0.1: React application and automated tests.
-- project-rules.md: Shared engineering contracts.
-- TASK_DECOMPOSITION.md: Global roadmap.
-- AI_FAILURE_AUDIT.md: AI failure tracking.
+- Pure reducer architecture.
+- Split Context architecture.
+- Immutable application state updates.
+- Stable dispatch identity.
+- Dark and light theme synchronization.
+- Accessible demonstration interface.
+- Automated render isolation verification.
+- React DevTools Profiler verification.
 
 ## Technology Stack
 
-React 19, Vite, JavaScript, JSX, CSS, ESLint, Vitest and React Testing Library.
+React 19, Vite, JavaScript, JSX, CSS, ESLint,
+Vitest and React Testing Library.
 
-## Installation and Development
+## Development
 
-Navigate to Exercise-0.1.
-
+    cd Exercise-0.1
     npm.cmd install
     npm.cmd run dev
 
 ## Verification
 
+    cd Exercise-0.1
     npm.cmd run lint
     npm.cmd run test
     npm.cmd run build
 
-## Current Features
+## Engineering Documentation
 
-- React development workspace.
-- Automated testing infrastructure.
-- Engineering governance documents.
-- AI failure audit framework.
+- project-rules.md
+- TASK_DECOMPOSITION.md
+- AI_FAILURE_AUDIT.md
+- Exercise-0.1/TASK_DECOMPOSITION.md
+- Exercise-0.1/README.md
 
-Reducer, Split Context and theme synchronization are pending implementation.
+## Current Scope
 
-## Verification Status
+Exercise 0.1 is complete.
 
-Workspace verification: PASS. Lint, baseline test and build passed.
+Exercise 0.2, Sprint 1 and subsequent milestones
+have not been implemented.
 
-Later exercises, sprints and homework are not implemented.
-
+No homework is included.
