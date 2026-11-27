@@ -4,6 +4,7 @@ import { AppProvider } from './context/AppProvider'
 import { initialState } from './context/appReducer'
 import { evidenceClips } from './data/evidenceClips'
 import './index.css'
+import './styles/EvidenceGrid.css'
 import App from './App.jsx'
 
 const demoInitialState = {
