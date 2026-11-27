@@ -1,4 +1,5 @@
 ﻿import { EvidenceGrid } from './components/EvidenceGrid'
+import { ReelsFeed } from './components/ReelsFeed'
 import ThemeToggle from './components/ThemeToggle'
 import Navigation from './components/Navigation'
 import StateDisplay from './components/StateDisplay'
@@ -36,13 +37,76 @@ function DashboardSummary() {
   )
 }
 
+function DashboardContent() {
+  const { activeTab } = useAppState()
+
+  if (activeTab === 'reels') {
+    return <ReelsFeed />
+  }
+
+  return (
+    <>
+      <section
+        className="dashboard-intro"
+        aria-labelledby="dashboard-heading"
+      >
+        <p className="eyebrow dashboard-kicker">
+          Evidence management workspace
+        </p>
+
+        <h2 id="dashboard-heading">
+          Evidence Dashboard
+        </h2>
+
+        <p>
+          Browse, filter and review synthetic evidence records
+          in a responsive technical archive.
+        </p>
+
+        <span className="demo-notice">
+          Educational demonstration - Synthetic data only
+        </span>
+      </section>
+
+      <DashboardSummary />
+
+      <EvidenceGrid />
+
+      <section className="panel architecture-panel">
+        <p className="eyebrow dashboard-kicker">
+          Engineering architecture
+        </p>
+
+        <h2>Split Context</h2>
+
+        <div className="state-grid">
+          <article>
+            <h3>AppStateContext</h3>
+            <p>Application state subscription.</p>
+          </article>
+
+          <article>
+            <h3>AppDispatchContext</h3>
+            <p>Stable dispatch-only subscription.</p>
+          </article>
+        </div>
+
+        <p>
+          Pure reducer. Immutable updates.
+          External theme synchronization.
+        </p>
+      </section>
+    </>
+  )
+}
+
 export default function App() {
   return (
     <div className="app-shell dashboard-shell">
       <header className="dashboard-header">
         <div className="dashboard-brand">
           <p className="eyebrow dashboard-kicker">
-            UIT-S3T / Lab 5 / Sprint 01
+            UIT-S3T / Lab 5 / Exercise 1.1
           </p>
 
           <h1>#JusticeForHimassTanVuu</h1>
@@ -56,62 +120,17 @@ export default function App() {
       </header>
 
       <main>
-        <section
-          className="dashboard-intro"
-          aria-labelledby="dashboard-heading"
-        >
-          <p className="eyebrow dashboard-kicker">
-            Evidence management workspace
-          </p>
-
-          <h2 id="dashboard-heading">Evidence Dashboard</h2>
-
-          <p>
-            Browse, filter and review synthetic evidence records
-            in a responsive technical archive.
-          </p>
-
-          <span className="demo-notice">
-            Educational demonstration - Synthetic data only
-          </span>
-        </section>
-
-        <DashboardSummary />
-
         <Navigation />
 
-        <EvidenceGrid />
+        <DashboardContent />
 
-        <StateDisplay />
-
-        <section className="panel architecture-panel">
-          <p className="eyebrow dashboard-kicker">
-            Engineering architecture
-          </p>
-
-          <h2>Split Context</h2>
-
-          <div className="state-grid">
-            <article>
-              <h3>AppStateContext</h3>
-              <p>Application state subscription.</p>
-            </article>
-
-            <article>
-              <h3>AppDispatchContext</h3>
-              <p>Stable dispatch-only subscription.</p>
-            </article>
-          </div>
-
-          <p>
-            Pure reducer. Immutable updates.
-            External theme synchronization.
-          </p>
-        </section>
+        <div className="dashboard-state">
+          <StateDisplay />
+        </div>
       </main>
 
       <footer className="dashboard-footer">
-        UIT-S3T | Lab 5 - Sprint 1 | Synthetic demonstration
+        UIT-S3T | Lab 5 - Exercise 1.1 | Synthetic demonstration
       </footer>
     </div>
   )

@@ -12,6 +12,7 @@ import { evidenceClips } from './data/evidenceClips'
 
 const dashboardState = {
   ...initialState,
+  activeTab: 'evidence',
   evidenceList: evidenceClips,
 }
 

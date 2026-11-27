@@ -1,0 +1,170 @@
+﻿.dashboard-shell:has(.reels-feed) {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 100dvh;
+  padding: clamp(8px, 2vw, 24px);
+}
+
+.dashboard-shell:has(.reels-feed) .dashboard-header {
+  flex-shrink: 0;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+
+.dashboard-shell:has(.reels-feed) .dashboard-brand h1 {
+  font-size: clamp(1.1rem, 3vw, 1.8rem);
+}
+
+.dashboard-shell:has(.reels-feed) main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.dashboard-shell:has(.reels-feed) .navigation {
+  flex-shrink: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dashboard-shell:has(.reels-feed) .dashboard-state {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.dashboard-shell:has(.reels-feed) .dashboard-footer {
+  flex-shrink: 0;
+  padding: 8px 0 0;
+  font-size: 0.75rem;
+}
+
+.reels-feed {
+  width: 100%;
+  max-width: 460px;
+  height: 100dvh;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  margin: 0 auto;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #080b11;
+}
+
+.reels-feed:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.reel-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  border-radius: 0;
+  background: #080b11;
+  color: #f8fafc;
+}
+
+.reel-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reel-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 16px 76px;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}
+
+.reel-badges {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reel-player,
+.reel-demo {
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.reel-player {
+  background: #fbbf24;
+  color: #111827;
+}
+
+.reel-demo {
+  background: #111827;
+  color: #f8fafc;
+}
+
+.reel-information {
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(8, 11, 17, 0.94);
+}
+
+.reel-information h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  color: #ffffff;
+}
+
+.reel-information p {
+  margin: 4px 0 8px;
+  font-size: 0.85rem;
+  color: #e2e8f0;
+}
+
+.reel-information small {
+  display: block;
+  color: #cbd5e1;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .dashboard-shell:has(.reels-feed) .dashboard-header {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .reel-overlay {
+    padding: 12px 12px 68px;
+  }
+
+  .reel-information {
+    padding: 12px;
+  }
+}

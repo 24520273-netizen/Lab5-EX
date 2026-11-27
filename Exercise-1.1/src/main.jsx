@@ -6,10 +6,12 @@ import { evidenceClips } from './data/evidenceClips'
 import './index.css'
 import './styles/EvidenceGrid.css'
 import './styles/Dashboard.css'
+import './styles/Reels.css'
 import App from './App.jsx'
 
 const demoInitialState = {
   ...initialState,
+  activeTab: 'evidence',
   evidenceList: evidenceClips,
 }
 

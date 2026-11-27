@@ -154,6 +154,8 @@ describe('EvidenceGrid component', () => {
 
     expect(document.documentElement.dataset.theme).toBe('light')
 
+    await user.click(screen.getByRole('button', { name: 'Evidence' }))
+
     await user.click(screen.getByRole('button', { name: 'Next' }))
     await user.click(screen.getByRole('button', { name: 'Himass' }))
 

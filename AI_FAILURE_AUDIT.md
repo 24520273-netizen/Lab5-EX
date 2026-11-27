@@ -341,3 +341,30 @@ Generate with AI. Verify with Engineering.
 -| Exercise 0.2: Zero-Effect Pagination & Container Queries | IN PROGRESS |
 +| Exercise 0.2: Zero-Effect Pagination & Container Queries | PASS |
 ```
+
+## EX11-AF-02 - Evidence Navigation Regression Test
+
+- Exercise: 1.1.
+- Failure prompt: Integrate vertical reels while preserving existing evidence dashboard regression tests.
+- Observed failure: 86 tests passed and one failed.
+- Root cause: The inherited EvidenceGrid integration test assumed that evidence pagination remained visible while activeTab was reels.
+- Corrected contract: Navigate to the Evidence tab before interacting with evidence pagination.
+- Verification command: npm.cmd run test
+- Verification result: Target regression and full test suite passed.
+- Classification: Integration test regression.
+- Status: RESOLVED.
+
+### Broken Snippet
+
+```jsx
+await user.click(screen.getByRole('button', { name: 'Next' }))
+```
+
+### Corrected Diff
+
+```diff
++ await user.click(screen.getByRole('button', { name: 'Evidence' }))
+  await user.click(screen.getByRole('button', { name: 'Next' }))
+```
+
+Existing assertions and production reducer behavior were preserved.
