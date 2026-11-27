@@ -108,9 +108,9 @@ of browser rendering and animation performance.
 
 | ID | Objective | Requirements | Acceptance Criteria | Status | Verification Evidence |
 |---|---|---|---|---|---|
-| EX11-T01 | Project inspection | Inspect Sprint 1 and baseline | Existing architecture and regression checks verified | IN PROGRESS | Baseline tests 26/26, 76/76 and 80/80 passed; source inspection pending review |
+| EX11-T01 | Project inspection | Inspect Sprint 1 and baseline | Existing architecture and regression checks verified | PASS | Baseline tests passed; AppProvider, reducer, navigation and StrictMode inspected |
 | EX11-T02 | Playback contract | Define data and media lifecycle | Contracts documented before implementation | PASS | Exercise contract documented |
-| EX11-T03 | Video assets | Local synthetic demo videos | Valid playable assets and verified source frame rate | TODO | Pending |
+| EX11-T03 | Video assets | Local synthetic demo videos | Valid playable assets and verified source frame rate | PASS | Three local H.264 MP4 files; 360x640; 60fps source metadata; SHA256 verified; browser playback confirmed by developer |
 | EX11-T04 | Vertical reels layout | Native scroll snap, 100dvh and cover | Responsive feed and stable video dimensions | TODO | Pending |
 | EX11-T05 | Playback lifecycle | Observer threshold, rejection handling and cleanup | Autoplay and offscreen pause verified | TODO | Pending |
 | EX11-T06 | Accessible controls | Playback button, marquee and reduced motion | Accessible controls and motion behavior verified | TODO | Pending |
