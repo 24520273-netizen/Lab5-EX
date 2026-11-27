@@ -321,3 +321,23 @@ remain unchanged.
 No artificial failures were introduced.
 
 Generate with AI. Verify with Engineering.
+
+## EX11-AF-01 - Stale Global Roadmap Status
+
+- Discovered during: Exercise 1.1 project inspection.
+- Origin: Earlier exercise documentation finalization.
+- Failure prompt: Update the global task decomposition after completing Exercise 0.2.
+- Observed failure: Exercise 0.2 remained IN PROGRESS despite completion.
+- Root cause: The documentation update did not enforce a postcondition confirming that the intended roadmap row had changed. The exact reason the earlier replacement failed was not established.
+- Corrected contract: Validate the target roadmap row before replacement and verify its final status afterward.
+- Verification command: Select-String -Path TASK_DECOMPOSITION.md -Pattern "Exercise 0.2:"
+- Verification result: Corrected PASS row verified before writing this entry.
+- Classification: Documentation automation defect, outside AF-01 through AF-05.
+- Status: RESOLVED.
+
+### Corrected Diff
+
+```diff
+-| Exercise 0.2: Zero-Effect Pagination & Container Queries | IN PROGRESS |
++| Exercise 0.2: Zero-Effect Pagination & Container Queries | PASS |
+```
