@@ -599,3 +599,39 @@ security audit.
 Status: COMPLETED.
 
 Generate with AI. Verify with Engineering.
+
+## S2-CR-01 - Full-Stack Reels Integration TDD
+
+- Sprint: 2.
+- Classification: Controlled Reproduction.
+- Objective: Define server integration contracts before implementation.
+- Baseline frontend: Exercise 1.1.
+- Backend: Exercise 1.2.
+- Existing frontend regression: 102 tests passed.
+- New integration tests: 7 expected failures.
+
+### RED Phase
+
+The frontend has not yet implemented backend reel loading
+or server-confirmed endorsement updates.
+
+The new tests define:
+
+- Backend reel fetching.
+- Real MongoDB ObjectId routing.
+- Atomic endorsement PATCH requests.
+- Server-confirmed counter updates.
+- Failed request recovery.
+- Stable video and IntersectionObserver lifecycle.
+- AbortController cleanup.
+- Per-reel pending request protection.
+
+### Verification
+
+- RED phase: VERIFIED.
+- GREEN phase: PENDING.
+- Browser rapid scrolling verification: PENDING.
+- Real MongoDB concurrency verification: PENDING.
+
+Intentional RED failures are controlled TDD failures,
+not AI hallucinations.
