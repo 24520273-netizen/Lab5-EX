@@ -1263,3 +1263,33 @@ authentication credentials or network mutation APIs.
 
 Read-only metadata is descriptive; the implementation
 enforces read-only behavior through a pure query function.
+
+## Exercise 3.1 - Final Native WebMCP Verification
+
+- Native browser: Chrome 158.
+- Native registration: PASS.
+- Native execution: PASS.
+- Himass: 10 clips.
+- TanVuu: 10 clips.
+- Unknown player: 0 clips.
+- Repeated queries: 20/20.
+- Consistent results and unchanged visible UI: PASS.
+- Single registration: PASS.
+- Native AbortSignal cleanup probe: PASS.
+- Original registered tool preserved: PASS.
+- React unmount and StrictMode: mocked lifecycle tests PASS.
+- Native Network-panel mutation inspection: not independently confirmed.
+- Read-only query handler and mocked network isolation: PASS.
+
+The implementation uses the documented current WebMCP API
+rather than outdated syntax from the original slide.
+
+AF-05 unguarded autonomous mutation: NOT OBSERVED.
+
+The exercise exposes only a pure read-only tool.
+Human consent for mutating tools is deferred to Exercise 3.2.
+
+No additional actual AI implementation failures were reported
+during Exercise 3.1.
+
+Final status: implementation and native tool verification complete.

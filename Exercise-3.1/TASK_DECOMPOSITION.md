@@ -75,8 +75,8 @@ https://developer.chrome.com/docs/ai/webmcp/imperative-api
 | EX31-T03 | Pure evidence query | PASS |
 | EX31-T04 | WebMCP registration and lifecycle | PASS - mocked contract tests |
 | EX31-T05 | Application integration | PASS - automated verification |
-| EX31-T06 | Native browser verification | TODO |
-| EX31-T07 | Regression and final audit | TODO |
+| EX31-T06 | Native browser verification | PASS - Chrome 158 |
+| EX31-T07 | Regression and final audit | PASS |
 
 ## Commit Plan
 

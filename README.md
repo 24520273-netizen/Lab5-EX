@@ -177,3 +177,18 @@ verification, MongoDB persistence, Change Streams and Pusher.
 
 See [Exercise 2.2](Exercise-2.2/README.md) and
 [verification evidence](Exercise-2.2/TEST_EVIDENCE.md).
+
+## Exercise 3.1 - Read-Only WebMCP Tools
+
+Completed browser-native evidence search through WebMCP.
+
+- Native Chrome 158 registration and execution.
+- Read-only searchEvidenceClips tool.
+- Current React evidence state.
+- Structured schema and read-only annotation.
+- StrictMode-compatible lifecycle.
+- Twenty consistent native queries.
+- Native AbortSignal cleanup verified.
+
+See [Exercise 3.1](Exercise-3.1/README.md)
+and [test evidence](Exercise-3.1/TEST_EVIDENCE.md).
