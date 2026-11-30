@@ -48,16 +48,16 @@ beforeAll(async () => {
 
   if (
     parsed.protocol !== 'mongodb:' ||
-    parsed.hostname !== '127.0.0.1' ||
-    parsed.port !== '27017' ||
-    parsed.pathname !== '/lab5_ex_test'
+    parsed.hostname !== 'localhost' ||
+    parsed.port !== '27018' ||
+    parsed.pathname !== '/lab5_ex22_test'
   ) {
     throw new Error('Unsafe integration test database configuration')
   }
 
-  await connectDatabase(uri, 'lab5_ex_test')
+  await connectDatabase(uri, 'lab5_ex22_test')
 
-  if (mongoose.connection.name !== 'lab5_ex_test') {
+  if (mongoose.connection.name !== 'lab5_ex22_test') {
     throw new Error('Unexpected connected database')
   }
 
@@ -68,7 +68,7 @@ afterAll(async () => {
   try {
     if (
       mongoose.connection.readyState === 1 &&
-      mongoose.connection.name === 'lab5_ex_test' &&
+      mongoose.connection.name === 'lab5_ex22_test' &&
       createdIds.length > 0
     ) {
       await EvidenceReel.deleteMany({

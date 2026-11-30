@@ -1066,3 +1066,101 @@ Generate with AI. Verify with Engineering.
 - GREEN phase: PENDING.
 
 Intentional RED failures are not actual AI failures.
+
+## EX22-AF-01 - Incorrect Backend Test Discovery
+
+- Classification: Actual AI Configuration Failure.
+- Failure prompt: Run backend contract and resilience tests.
+- Observed failure: No test files found.
+- Root cause: Backend Vitest inherited the frontend configuration.
+- Incorrect include pattern: src/**/*.{test,spec}.{js,jsx}.
+
+### Corrected Diff
+
+    + server/vitest.config.js
+    + environment: 'node'
+    + include: ['tests/**/*.test.js']
+    + --config vitest.config.js
+
+### Verification
+
+Run npm.cmd run test inside Exercise-2.2/server.
+
+The original RED phase requires independent re-verification
+because an exit code alone does not prove assertion failures.
+
+## EX22-AF-02 - Incorrect Integration Script Imports
+
+- Classification: Actual AI Implementation Failure.
+- Failure prompt: Verify MongoDB persistence and Change Streams.
+- Observed failure: ERR_MODULE_NOT_FOUND.
+- Root cause: Relative imports were written for the server root,
+  but the script was saved inside the scripts directory.
+
+### Corrected Diff
+
+    - './models/Message.js'
+    + '../models/Message.js'
+
+    - './routes/chat.js'
+    + '../routes/chat.js'
+
+    - './middleware/verifyFirebaseToken.js'
+    + '../middleware/verifyFirebaseToken.js'
+
+    - './changeStream.js'
+    + '../changeStream.js'
+
+### Verification
+
+Run node --env-file=.env scripts/verifyChatIntegration.js.
+
+## EX22-AF-03 - Database Migration Guard Failure
+
+- Classification: Actual AI Integration Failure.
+- Failure prompt: Reuse the previous backend with an isolated replica set.
+- Observed failures: Unsafe integration test database configuration.
+- Additional observed failure: Database is not allowed.
+- Root cause: Both the copied integration tests and database connection
+  whitelist retained the previous exercise database names.
+
+### Corrected Diff
+
+    - lab5_ex
+    + lab5_ex22
+
+    - lab5_ex_test
+    + lab5_ex22_test
+
+    - 27017
+    + 27018
+
+    - 127.0.0.1
+    + localhost
+
+Affected files:
+
+- server/tests/reels.integration.test.js
+- server/config/database.js
+
+Database safety guards remain enabled.
+
+### Verification
+
+- Backend regression: PASS.
+- Previous exercise databases remain unchanged.
+
+## Exercise 2.2 - Backend Verification Update
+
+- Backend automated tests: 31/31 passed.
+- ESLint: PASS.
+- Real MongoDB persistence: PASS.
+- Real Message.watch() insert event: PASS.
+- Sender identity and role protection: PASS with mocked verified identity.
+- Change Stream recovery and shutdown: automated tests passed.
+- Missing and invalid token requests: HTTP 401 on running backend.
+- Real valid Firebase token verification: pending frontend integration.
+- Real Pusher broadcasting: pending frontend integration.
+- Original RED phase: incomplete due to incorrect test discovery.
+- No exactly-once delivery guarantee.
+- Failed Pusher broadcasts are logged without a durable retry queue.

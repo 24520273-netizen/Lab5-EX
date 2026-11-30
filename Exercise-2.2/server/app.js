@@ -1,4 +1,5 @@
-﻿import express from 'express'
+﻿import { chatRouter } from './routes/chat.js'
+import express from 'express'
 import { reelsRouter } from './routes/reels.js'
 
 export const app = express()
@@ -13,6 +14,7 @@ app.get('/api/health', (req, res) => {
 })
 
 app.use('/api/v2/reels', reelsRouter)
+app.use('/api/chat', chatRouter)
 
 app.use((req, res) => {
   res.status(404).json({

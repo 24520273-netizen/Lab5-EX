@@ -1,11 +1,49 @@
-﻿import { app } from './app.js'
+﻿import mongoose from 'mongoose'
+import { app } from './app.js'
+
 import {
   connectDatabase,
   disconnectDatabase,
 } from './config/database.js'
-import { EvidenceReel } from './models/EvidenceReel.js'
 
-const port = Number(process.env.PORT ?? 3001)
+import { EvidenceReel } from './models/EvidenceReel.js'
+import { Message } from './models/Message.js'
+import { getAdminAuth } from './config/firebaseAdmin.js'
+import { getPusher } from './config/pusher.js'
+import { createMessageStream } from './changeStream.js'
+
+const port = Number(process.env.PORT ?? 3002)
+
+let server
+let messageStream
+let shuttingDown = false
+
+async function shutdown() {
+  if (shuttingDown) return
+
+  shuttingDown = true
+
+  try {
+    if (server?.listening) {
+      await new Promise((resolve, reject) => {
+        server.close(error => {
+          if (error) reject(error)
+          else resolve()
+        })
+      })
+    }
+  } catch {
+    process.exitCode = 1
+  } finally {
+    try {
+      await messageStream?.stop()
+    } finally {
+      await disconnectDatabase()
+    }
+  }
+
+  console.log('Server and MongoDB connection closed')
+}
 
 async function startServer() {
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
@@ -13,9 +51,32 @@ async function startServer() {
   }
 
   await connectDatabase()
-  await EvidenceReel.init()
 
-  const server = await new Promise((resolve, reject) => {
+  const hello = await mongoose.connection.db
+    .admin()
+    .command({ hello: 1 })
+
+  if (!hello.setName || !hello.isWritablePrimary) {
+    throw new Error('MongoDB Replica Set PRIMARY required')
+  }
+
+  await EvidenceReel.init()
+  await Message.init()
+
+  getAdminAuth()
+
+  const checkpoint = await mongoose.connection.db
+    .command({ ping: 1 })
+
+  messageStream = createMessageStream({
+    MessageModel: Message,
+    pusher: getPusher(),
+    startAtOperationTime: checkpoint.operationTime,
+  })
+
+  await messageStream.start()
+
+  server = await new Promise((resolve, reject) => {
     const instance = app.listen(port, '127.0.0.1')
 
     instance.once('listening', () => resolve(instance))
@@ -23,40 +84,12 @@ async function startServer() {
   })
 
   console.log(`Express API running at http://localhost:${port}`)
+  console.log('Authenticated chat endpoint: POST /api/chat')
+}
 
-  let shuttingDown = false
-
-  async function shutdown(signal) {
-    if (shuttingDown) return
-
-    shuttingDown = true
-
-    console.log(`Received ${signal}. Shutting down.`)
-
-    try {
-      await new Promise((resolve, reject) => {
-        server.close(error => {
-          if (error) reject(error)
-          else resolve()
-        })
-      })
-    } catch {
-      process.exitCode = 1
-    } finally {
-      await disconnectDatabase()
-    }
-
-    console.log('Server and MongoDB connection closed')
-  }
-
-  process.once('SIGINT', () => {
-    shutdown('SIGINT').catch(() => {
-      process.exitCode = 1
-    })
-  })
-
-  process.once('SIGTERM', () => {
-    shutdown('SIGTERM').catch(() => {
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.once(signal, () => {
+    shutdown().catch(() => {
       process.exitCode = 1
     })
   })
@@ -64,6 +97,8 @@ async function startServer() {
 
 startServer().catch(async error => {
   console.error('Server startup failed:', error.name)
-  await disconnectDatabase()
+
   process.exitCode = 1
+
+  await shutdown()
 })

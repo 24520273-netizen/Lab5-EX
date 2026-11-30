@@ -44,10 +44,10 @@ React Chat -> Firebase ID Token -> Express API
 |---|---|---|
 | EX22-T01 | Replica Set and real Change Stream probe | PASS |
 | EX22-T02 | Dependencies and environment configuration | PASS |
-| EX22-T03 | Backend contracts and RED tests | RED VERIFIED (13 expected failures) |
-| EX22-T04 | Message model and token verification | TODO |
-| EX22-T05 | Chat REST API | TODO |
-| EX22-T06 | Resilient Change Stream broadcasting | TODO |
+| EX22-T03 | Backend contracts and RED tests | GREEN PASS; original RED verification incomplete |
+| EX22-T04 | Message model and token verification | PASS - automated tests; valid real token pending |
+| EX22-T05 | Chat REST API | PASS - backend contract and database integration |
+| EX22-T06 | Resilient Change Stream broadcasting | PASS - real database and mocked Pusher; real broadcast pending |
 | EX22-T07 | Authenticated frontend integration | TODO |
 | EX22-T08 | Real end-to-end verification | TODO |
 | EX22-T09 | Final regression and audit | TODO |

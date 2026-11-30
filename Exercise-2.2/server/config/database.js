@@ -2,13 +2,13 @@
 
 export async function connectDatabase(
   uri = process.env.MONGODB_URI,
-  expectedDatabase = 'lab5_ex'
+  expectedDatabase = 'lab5_ex22'
 ) {
   if (!uri) {
     throw new Error('MongoDB URI is required')
   }
 
-  if (!['lab5_ex', 'lab5_ex_test'].includes(expectedDatabase)) {
+  if (!['lab5_ex22', 'lab5_ex22_test'].includes(expectedDatabase)) {
     throw new Error('Database is not allowed')
   }
 
