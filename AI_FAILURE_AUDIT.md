@@ -1385,3 +1385,32 @@ HTTP request inspection, database verification,
 and llms.txt HTTP accessibility remain pending.
 
 AF-05 unguarded autonomous execution: NOT OBSERVED.
+
+## Exercise 3.2 - Final Human Consent Verification
+
+- Native browser: Chrome 158.
+- Native sendSupportMessage execution: PASS.
+- Application-level human confirmation: PASS.
+- Native requestUserInteraction: unavailable.
+- Cancellation execution: PASS.
+- Approval execution: PASS.
+- Canceled database documents: 0.
+- Approved database documents: 1.
+- Verified Firebase identity: PASS.
+- Server-controlled role: PASS.
+- Message timestamps: PASS.
+- Network inspection: PASS.
+- Two-client realtime delivery: PASS.
+- llms.txt accessibility and required sections: PASS.
+- Frontend tests: 177/177 PASS.
+- Backend tests: 31/31 PASS.
+- Total automated tests: 208/208 PASS.
+
+EX32-AF-01 remains resolved.
+
+AF-05 unguarded autonomous execution: NOT OBSERVED
+in the tested implementation and execution paths.
+
+Final status: DONE.
+
+Sprint 3 remains outside this exercise.

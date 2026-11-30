@@ -192,3 +192,21 @@ Completed browser-native evidence search through WebMCP.
 
 See [Exercise 3.1](Exercise-3.1/README.md)
 and [test evidence](Exercise-3.1/TEST_EVIDENCE.md).
+
+## Exercise 3.2 - Human-in-the-Loop Consent
+
+Implemented consent-gated WebMCP messaging.
+
+- Native read-only and mutating WebMCP tools.
+- Explicit human confirmation.
+- Protected Firebase-authenticated Chat API.
+- Cancellation: zero persisted messages.
+- Approval: one persisted message.
+- CSS Modules consent dialog.
+- Static llms.txt agent discovery.
+- 208 automated tests passed.
+
+Verification status: DONE.
+
+See [Exercise 3.2](Exercise-3.2/README.md)
+and [test evidence](Exercise-3.2/TEST_EVIDENCE.md).

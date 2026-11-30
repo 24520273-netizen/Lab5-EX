@@ -83,9 +83,9 @@ No unnecessary UI dependencies will be installed.
 | EX32-T03 | Consent-gated message execution | PASS - automated contracts |
 | EX32-T04 | Accessible confirmation dialog | PASS - automated tests; browser pending |
 | EX32-T05 | WebMCP registration lifecycle | PASS - mocked browser |
-| EX32-T06 | Agent discovery and llms.txt | IMPLEMENTED - HTTP verification pending |
-| EX32-T07 | Native approval and cancellation verification | TODO |
-| EX32-T08 | Regression and final audit | TODO |
+| EX32-T06 | Agent discovery and llms.txt | PASS |
+| EX32-T07 | Native approval and cancellation verification | PASS - database verified; network: PASS; realtime: PASS |
+| EX32-T08 | Regression and final audit | PASS |
 
 ## Commit Plan
 
