@@ -11,11 +11,13 @@ import { Message } from './models/Message.js'
 import { getAdminAuth } from './config/firebaseAdmin.js'
 import { getPusher } from './config/pusher.js'
 import { createMessageStream } from './changeStream.js'
+import { createEvidenceStream } from './evidenceStream.js'
 
 const port = Number(process.env.PORT ?? 3002)
 
 let server
 let messageStream
+let evidenceStream
 let shuttingDown = false
 
 async function shutdown() {
@@ -36,7 +38,14 @@ async function shutdown() {
     process.exitCode = 1
   } finally {
     try {
-      await messageStream?.stop()
+      const results = await Promise.allSettled([
+        messageStream?.stop(),
+        evidenceStream?.stop(),
+      ])
+
+      if (results.some(result => result.status === 'rejected')) {
+        process.exitCode = 1
+      }
     } finally {
       await disconnectDatabase()
     }
@@ -74,7 +83,16 @@ async function startServer() {
     startAtOperationTime: checkpoint.operationTime,
   })
 
+  evidenceStream = createEvidenceStream({
+    EvidenceModel: EvidenceReel,
+    pusher: getPusher(),
+    startAtOperationTime: checkpoint.operationTime,
+  })
+
   await messageStream.start()
+  await evidenceStream.start()
+
+  console.log('Evidence Change Stream started')
 
   server = await new Promise((resolve, reject) => {
     const instance = app.listen(port, '127.0.0.1')

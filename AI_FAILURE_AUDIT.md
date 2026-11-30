@@ -1449,3 +1449,52 @@ manual accessibility and full history secret scanning
 remain pending.
 
 No existing verified production implementation was rewritten.
+
+## SP3-AF-01 - Invalid Browser Console Verification Script
+
+- Classification: Actual AI verification-script failure.
+- Failure prompt: Verify live Pusher evidence broadcasting.
+- Broken code: import.meta.env inside Chrome DevTools Console.
+- Observed error: Cannot use import.meta outside a module.
+- Root cause: Vite module environment syntax was used
+  in a classic browser console execution context.
+
+### Corrected Diff
+
+    - import.meta.env.VITE_PUSHER_KEY
+    - import.meta.env.VITE_PUSHER_CLUSTER
+    + Remove the invalid console verification script.
+    + Retain real MongoDB and mocked Pusher stream tests.
+
+The invalid snippet was never added to production source.
+
+Verification status: Invalid script withdrawn.
+Live evidence-event Pusher delivery remains unverified.
+
+## Sprint 3 - Integrated Verification
+
+- Frontend tests: 177/177 PASS.
+- Backend tests: 34/34 PASS.
+- Total: 211/211 PASS.
+- Lint and production build: PASS.
+- Native read-only WebMCP: PASS.
+- Native consent cancellation and approval: PASS.
+- Authenticated stress publishing: 20/20 PASS.
+- Unique message IDs: 20.
+- Two-client delivery: PASS.
+- Active WebSocket count: PASS.
+- WebSocket lifecycle cleanup: PASS.
+- Database verification: PASS.
+- Supplementary evidence Change Stream:
+  real MongoDB and mocked Pusher PASS.
+
+An earlier database verification found no completed
+stress run. A subsequent authenticated publisher
+successfully submitted all 20 messages.
+
+A WebSocket early-close warning was observed.
+Its exact cause was not independently established.
+The warning alone does not establish a socket leak.
+
+Final Lighthouse, secret scanning and governance
+verification remain pending.

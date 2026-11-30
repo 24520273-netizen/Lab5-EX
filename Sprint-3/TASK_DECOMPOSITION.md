@@ -136,16 +136,16 @@ Do not invent rate limits or unsupported API endpoints.
 | ID | Task | Status |
 |---|---|---|
 | SP3-T01 | Integration baseline and workspace | PASS |
-| SP3-T02 | WebSocket lifecycle contract | IMPLEMENTED - regression pending |
-| SP3-T03 | Firebase and protected Chat API | IMPLEMENTED - regression pending |
-| SP3-T04 | Message Change Stream | IMPLEMENTED - regression pending |
-| SP3-T05 | Supplementary evidence stream | TODO |
-| SP3-T06 | Read-only WebMCP integration | IMPLEMENTED - regression pending |
-| SP3-T07 | Consent-gated WebMCP integration | IMPLEMENTED - regression pending |
-| SP3-T08 | Native 20-message realtime verification | TODO |
+| SP3-T02 | WebSocket lifecycle contract | Automated PASS; native cleanup: PASS |
+| SP3-T03 | Firebase and protected Chat API | PASS |
+| SP3-T04 | Message Change Stream | Automated PASS; realtime delivery: PASS |
+| SP3-T05 | Supplementary evidence stream | PASS - real MongoDB and mocked Pusher |
+| SP3-T06 | Read-only WebMCP integration | PASS - native Chrome |
+| SP3-T07 | Consent-gated WebMCP integration | PASS - native execution and application consent |
+| SP3-T08 | Native 20-message realtime verification | Publish PASS; delivery: PASS; socket: PASS; database: PASS |
 | SP3-T09 | Dual accessibility verification | TODO |
 | SP3-T10 | Lighthouse desktop and mobile | TODO |
-| SP3-T11 | Final regression, lint and build | TODO |
+| SP3-T11 | Final regression, lint and build | PASS - 211 tests |
 | SP3-T12 | Secret scanning and governance audit | TODO |
 | SP3-T13 | Live Defense preparation | TODO |
 | SP3-T14 | Final Lab documentation | TODO |

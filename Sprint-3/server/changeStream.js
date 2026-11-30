@@ -9,8 +9,31 @@ const insertPipeline = [
   },
 ]
 
+function projectMessageEvent(change) {
+  if (change.operationType !== 'insert') return null
+
+  const doc = change.fullDocument
+
+  if (!doc?._id || !doc.roomId) return null
+
+  return {
+    channel: `room-${doc.roomId}`,
+    event: 'chat-message',
+    payload: {
+      _id: doc._id.toString(),
+      roomId: doc.roomId,
+      text: doc.text,
+      senderName: doc.senderName,
+      createdAt: doc.createdAt,
+    },
+  }
+}
+
 export function createMessageStream({
   MessageModel = Message,
+  pipeline = insertPipeline,
+  watchOptions = {},
+  projectEvent = projectMessageEvent,
   pusher = getPusher(),
   maxRetries = 5,
   retryDelayMs = 1000,
@@ -107,8 +130,8 @@ export function createMessageStream({
           : {}
 
       const current = MessageModel.watch(
-        insertPipeline,
-        options
+        pipeline,
+        { ...watchOptions, ...options }
       )
 
       stream = current
@@ -116,30 +139,22 @@ export function createMessageStream({
       current.on('change', change => {
         if (!running || stream !== current) return
 
-        if (change.operationType !== 'insert') return
+        const outgoing = projectEvent(change)
 
-        const doc = change.fullDocument
-
-        if (!doc?._id || !doc.roomId) return
+        if (!outgoing) return
 
         pending = pending.then(async () => {
           try {
             await pusher.trigger(
-              `room-${doc.roomId}`,
-              'chat-message',
-              {
-                _id: doc._id.toString(),
-                roomId: doc.roomId,
-                text: doc.text,
-                senderName: doc.senderName,
-                createdAt: doc.createdAt,
-              }
+              outgoing.channel,
+              outgoing.event,
+              outgoing.payload
             )
 
             retryCount = 0
 
             console.log(
-              `Message broadcast: ${doc._id.toString()}`
+              `Stream broadcast: ${outgoing.event}`
             )
           } catch {
             console.error('Pusher broadcast failed')
