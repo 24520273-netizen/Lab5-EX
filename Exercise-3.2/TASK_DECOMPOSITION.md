@@ -80,10 +80,10 @@ No unnecessary UI dependencies will be installed.
 |---|---|---|
 | EX32-T01 | Workspace and browser capability | PASS |
 | EX32-T02 | Consent contracts and RED tests | RED VERIFIED - 14 expected failures |
-| EX32-T03 | Consent-gated message execution | TODO |
-| EX32-T04 | Accessible confirmation dialog | TODO |
-| EX32-T05 | WebMCP registration lifecycle | TODO |
-| EX32-T06 | Agent discovery and llms.txt | TODO |
+| EX32-T03 | Consent-gated message execution | PASS - automated contracts |
+| EX32-T04 | Accessible confirmation dialog | PASS - automated tests; browser pending |
+| EX32-T05 | WebMCP registration lifecycle | PASS - mocked browser |
+| EX32-T06 | Agent discovery and llms.txt | IMPLEMENTED - HTTP verification pending |
 | EX32-T07 | Native approval and cancellation verification | TODO |
 | EX32-T08 | Regression and final audit | TODO |
 

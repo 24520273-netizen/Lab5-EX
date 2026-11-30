@@ -2,6 +2,8 @@
   user,
   roomId,
   text,
+  signal,
+  beforeSend,
 }) {
   if (!user || typeof user.getIdToken !== 'function') {
     throw new Error('Sign in before sending messages.')
@@ -16,10 +18,17 @@
     throw new Error('Invalid message.')
   }
 
+  beforeSend?.()
   const token = await user.getIdToken()
+  beforeSend?.()
+
+  if (signal?.aborted) {
+    throw new Error('Action canceled.')
+  }
 
   const response = await fetch('/api/chat', {
     method: 'POST',
+    ...(signal ? { signal } : {}),
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,

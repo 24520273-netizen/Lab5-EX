@@ -1,4 +1,5 @@
-﻿import { useEvidenceMcp } from '../hooks/useEvidenceMcp.js'
+﻿import { useWebMcpChatTools } from '../hooks/useWebMcpChatTools.js'
+import { useEvidenceMcp } from '../hooks/useEvidenceMcp.js'
 import { useEffect, useReducer } from 'react'
 import { appReducer, initialState } from './appReducer'
 import {
@@ -13,6 +14,7 @@ export function AppProvider({ children, initialAppState = initialState }) {
   )
 
   useEvidenceMcp(state.evidenceList)
+  useWebMcpChatTools()
 
   useEffect(() => {
     document.documentElement.dataset.theme = state.theme

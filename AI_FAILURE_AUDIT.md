@@ -1322,3 +1322,66 @@ Native tool execution does not imply native consent API support.
 
 Deprecated UI dependencies: NOT OBSERVED.
 AF-05 unguarded autonomous execution: NOT OBSERVED.
+
+## EX32-AF-01 - Unsupported Dialog API in jsdom
+
+- Classification: Actual AI Test Configuration Failure.
+- Exercise: 3.2.
+- Failure prompt: Test accessible human consent dialog.
+- Observed failure: showModal is not defined on the object.
+- Observed result: 174 passed, 3 failed.
+- Root cause: vi.spyOn assumed that jsdom implemented
+  HTMLDialogElement.showModal and close.
+
+### Corrected Diff
+
+    - vi.spyOn(HTMLDialogElement.prototype, 'showModal')
+    + Object.defineProperty(dialogPrototype, 'showModal', ...)
+
+    - vi.spyOn(HTMLDialogElement.prototype, 'close')
+    + Object.defineProperty(dialogPrototype, 'close', ...)
+
+Original property descriptors are restored after each test.
+
+### Verification
+
+- Consent dialog tests: 3/3 passed.
+- Frontend regression: 177/177 passed.
+- Frontend lint and build: PASS.
+- Backend regression: PASS.
+- Production consent implementation unchanged.
+- Native browser dialog verification remains pending.
+
+Status: RESOLVED.
+
+## Exercise 3.2 - Consent-Gated Implementation
+
+- Explicit human approval contract: PASS with mocked consent.
+- Pending consent causes zero mutation: PASS.
+- Cancellation and undefined decisions: PASS.
+- Consent failure: fail closed.
+- Invalid input and missing authentication: PASS.
+- Account change and aborted execution protection: PASS.
+- Approved payload snapshot: PASS.
+- Privileged identity spoofing protection: PASS.
+- Prompt injection treated as untrusted text: PASS.
+- API failure without automatic retry: PASS.
+- Synthetic dialog approval rejected: PASS.
+- Registration and cleanup: PASS with mocked WebMCP.
+- Existing read-only tool preserved.
+- CSS Modules used for consent dialog.
+- Deprecated UI packages not required.
+- public/llms.txt implemented.
+- Frontend and backend regression, lint and build: PASS.
+
+Native requestUserInteraction is unavailable in the
+tested Chrome environment.
+
+The application uses an explicit accessible confirmation
+dialog rather than assuming an unsupported API works.
+
+Native WebMCP approval and cancellation execution,
+HTTP request inspection, database verification,
+and llms.txt HTTP accessibility remain pending.
+
+AF-05 unguarded autonomous execution: NOT OBSERVED.
