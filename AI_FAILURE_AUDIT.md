@@ -1164,3 +1164,51 @@ Database safety guards remain enabled.
 - Original RED phase: incomplete due to incorrect test discovery.
 - No exactly-once delivery guarantee.
 - Failed Pusher broadcasts are logged without a durable retry queue.
+
+## EX22-AF-04 - Frontend ESLint Scope Leakage
+
+- Classification: Actual AI Integration Failure.
+- Failure prompt: Integrate frontend and backend in one workspace.
+- Observed failure: 17 no-undef errors involving process.
+- Root cause: Frontend ESLint scanned Node.js backend files.
+
+### Corrected Diff
+
+    + { ignores: ['server/**'] },
+
+### Verification
+
+- Frontend ESLint: PASS.
+- Backend ESLint: PASS.
+- Both test suites executed independently.
+- No lint rules disabled.
+
+## Exercise 2.2 - Real End-to-End Verification
+
+- Frontend lint, tests and production build: PASS.
+- Backend lint and regression tests: PASS.
+- Google authentication: PASS.
+- Real Firebase ID token verification: PASS.
+- Authenticated POST /api/chat: HTTP 201.
+- Forged sender identity rejected: PASS.
+- Role escalation blocked: PASS.
+- Real MongoDB message persistence: PASS.
+- Real MongoDB Change Stream broadcasting: PASS.
+- Real Pusher delivery between two clients: PASS.
+- Stress test: 20 messages received, 20 unique, zero duplicates.
+- MongoDB persistence: 20/20 messages.
+- Room isolation: PASS.
+- One active Pusher WebSocket per client: PASS.
+- Connection cleanup: PASS.
+
+Manual browser verification results confirmed by the operator.
+
+## Security and Reliability Boundaries
+
+- Firebase tokens are verified by the backend.
+- Sender identity is derived from verified token claims.
+- Role is controlled by the server.
+- Credentials are excluded from Git.
+- Public Pusher channels are not private authenticated channels.
+- Only synthetic demonstration messages should be used.
+- No durable broadcast retry queue or exactly-once guarantee.

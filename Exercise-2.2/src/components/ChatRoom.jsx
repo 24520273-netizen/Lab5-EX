@@ -1,4 +1,5 @@
-﻿import { useState } from 'react'
+﻿import { ChatComposer } from './ChatComposer.jsx'
+import { useState } from 'react'
 
 import { useRealtimeRoom } from '../hooks/useRealtimeRoom.js'
 import { useFirebaseAuth } from '../hooks/useFirebaseAuth.js'
@@ -139,9 +140,17 @@ export function ChatRoom({
         </ul>
       </div>
 
+      <ChatComposer
+        key={roomId}
+        user={user}
+        roomId={roomId}
+        dispatch={dispatch}
+      />
+
       <footer className="chat-note">
-        Realtime demonstration using Pusher Channels.
-        Messages are not persisted in this exercise.
+        Authenticated chat with MongoDB persistence
+        and realtime Change Stream broadcasting.
+        Public demo channels: synthetic content only.
       </footer>
     </section>
   )
