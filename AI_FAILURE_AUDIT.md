@@ -1239,3 +1239,27 @@ These documented API changes are compatibility adjustments,
 not observed AI hallucinations.
 
 Actual WebMCP implementation failures: NOT OBSERVED at this stage.
+
+## Exercise 3.1 - Implementation Verification
+
+- Read-only evidence query: PASS.
+- WebMCP registration contract: PASS with mock browser.
+- Structured player input schema: PASS.
+- Read-only annotation: PASS.
+- Original evidence immutability: PASS.
+- Private field exclusion: PASS.
+- Current evidence reference: PASS.
+- Duplicate registration prevention: PASS.
+- StrictMode lifecycle: PASS.
+- Unmount cleanup: PASS with mock browser.
+- Unsupported browser fallback: PASS with mock browser.
+- Asynchronous registration rejection handling: PASS.
+- Frontend regression, lint and build: PASS.
+- Backend regression and lint: PASS.
+- Native Chrome tool registration and execution: PENDING.
+
+The tool has no access to application dispatch,
+authentication credentials or network mutation APIs.
+
+Read-only metadata is descriptive; the implementation
+enforces read-only behavior through a pure query function.

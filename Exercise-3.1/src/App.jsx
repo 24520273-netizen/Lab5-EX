@@ -117,7 +117,7 @@ export default function App() {
       <header className="dashboard-header">
         <div className="dashboard-brand">
           <p className="eyebrow dashboard-kicker">
-            UIT-S3T / Lab 5 / Exercise 2.2
+            UIT-S3T / Lab 5 / Exercise 3.1
           </p>
 
           <h1>#JusticeForHimassTanVuu</h1>
@@ -141,7 +141,7 @@ export default function App() {
       </main>
 
       <footer className="dashboard-footer">
-        UIT-S3T | Lab 5 - Exercise 2.2 | Synthetic demonstration
+        UIT-S3T | Lab 5 - Exercise 3.1 | Synthetic demonstration
       </footer>
     </div>
   )

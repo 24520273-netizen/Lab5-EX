@@ -72,9 +72,9 @@ https://developer.chrome.com/docs/ai/webmcp/imperative-api
 |---|---|---|
 | EX31-T01 | Workspace and browser capability | PASS |
 | EX31-T02 | Read-only contracts and RED tests | RED VERIFIED - 12 failed, 1 passed |
-| EX31-T03 | Pure evidence query | TODO |
-| EX31-T04 | WebMCP registration and lifecycle | TODO |
-| EX31-T05 | Application integration | TODO |
+| EX31-T03 | Pure evidence query | PASS |
+| EX31-T04 | WebMCP registration and lifecycle | PASS - mocked contract tests |
+| EX31-T05 | Application integration | PASS - automated verification |
 | EX31-T06 | Native browser verification | TODO |
 | EX31-T07 | Regression and final audit | TODO |
 

@@ -1,4 +1,5 @@
-﻿import { useEffect, useReducer } from 'react'
+﻿import { useEvidenceMcp } from '../hooks/useEvidenceMcp.js'
+import { useEffect, useReducer } from 'react'
 import { appReducer, initialState } from './appReducer'
 import {
   AppStateContext,
@@ -10,6 +11,8 @@ export function AppProvider({ children, initialAppState = initialState }) {
     appReducer,
     initialAppState
   )
+
+  useEvidenceMcp(state.evidenceList)
 
   useEffect(() => {
     document.documentElement.dataset.theme = state.theme
