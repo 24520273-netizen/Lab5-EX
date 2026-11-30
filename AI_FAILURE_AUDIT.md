@@ -459,3 +459,24 @@ No fabricated failures or verification results were introduced.
 Status: COMPLETED.
 
 Generate with AI. Verify with Engineering.
+
+## EX12-CR-01 - Atomic Endorsement TDD RED Phase
+
+- Exercise: 1.2.
+- Classification: Controlled Reproduction.
+- Objective: Define schema and REST API contracts before implementation.
+- Target: Exercise-1.2/server/tests/reels.test.js.
+- Verification command: npm.cmd run test.
+- Expected result: 9 failed tests.
+- Observed result: 9 failed tests.
+- Schema contract: 3 expected failures.
+- REST API contract: 6 expected failures.
+- Root cause: Schema fields, validation, indexes and API routes have not been implemented.
+- RED phase: VERIFIED.
+- GREEN phase: PENDING.
+- Real MongoDB concurrency verification: PENDING.
+
+Mock-based API contract tests do not establish
+atomic concurrency correctness.
+
+These intentional RED failures are not AI hallucinations.

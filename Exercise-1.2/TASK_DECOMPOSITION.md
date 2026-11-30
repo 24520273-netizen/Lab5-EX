@@ -65,8 +65,8 @@ operations are forbidden.
 
 | ID | Objective | Status | Verification |
 |---|---|---|---|
-| EX12-T01 | Backend setup | IN PROGRESS | Environment verification |
-| EX12-T02 | Schema and REST contract tests | TODO | RED and GREEN phases |
+| EX12-T01 | Backend setup | PASS | Express 5, Mongoose 8, MongoDB ping and ESLint verified |
+| EX12-T02 | Schema and REST contract tests | IN PROGRESS | RED verified: 9 expected failures; GREEN pending |
 | EX12-T03 | Database connection and schema | TODO | Real MongoDB connection |
 | EX12-T04 | Atomic endorsement endpoint | TODO | API contract tests |
 | EX12-T05 | Seed and manual API verification | TODO | Real HTTP requests |
