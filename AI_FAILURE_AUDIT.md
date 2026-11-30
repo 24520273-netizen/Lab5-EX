@@ -1015,3 +1015,39 @@ instead of transcribing screenshots.
 
 Validate real service connectivity in addition
 to environment variable presence.
+
+## Exercise 2.1 - Final AI Failure Review
+
+### Mandatory Failure Categories
+
+| Category | Review |
+|---|---|
+| AF-01 Reactive WebSocket loop | Stable dependencies and cleanup implemented; lifecycle tests passed |
+| AF-02 Deprecated Firebase namespaces | Modular Firebase SDK used; real authentication passed |
+| AF-03 Obsolete Mongoose callbacks | No new Mongoose implementation in this exercise |
+| AF-04 Dead UI dependencies | Existing navigation assertion corrected in EX21-AF-01 |
+| AF-05 Unguarded WebMCP mutations | WebMCP is outside the scope of this exercise |
+
+### Actual Failures
+
+- EX21-AF-01: Stale navigation button count.
+- EX21-AF-02: Invalid Firebase API key transcription.
+
+### Controlled Reproduction
+
+- EX21-CR-01: 17 intentional RED failures.
+- GREEN verification: 134/134 tests passed.
+
+### Runtime Observation
+
+- EX21-OBS-01: Transient WebSocket closing warnings.
+- Final cleanup recheck: user confirmed.
+- Exact cause of transient warnings remains unconfirmed.
+
+### Final Regression
+
+- Full Lab5 regression: 541/541 passed.
+- No actual failures fabricated.
+- Out-of-scope categories are not claimed as tested.
+
+Generate with AI. Verify with Engineering.

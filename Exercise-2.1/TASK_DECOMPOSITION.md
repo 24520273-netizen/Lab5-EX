@@ -114,8 +114,8 @@ Mock tests are not substitutes for real service evidence.
 | EX21-T04 | Pure message reducer | PASS | 4 reducer tests passed |
 | EX21-T05 | Leak-free realtime hook | PASS | 7 mocked lifecycle tests passed |
 | EX21-T06 | Firebase modular authentication and chat UI | PASS | 6 auth tests and 8 integration tests passed |
-| EX21-T07 | Real service verification | PARTIAL | 20/20 messages, deduplication, room isolation and Google authentication verified; direct socket closure evidence incomplete |
-| EX21-T08 | Final regression and documentation | TODO | Tests, lint, build and audit |
+| EX21-T07 | Real service verification | PASS | 20/20 messages, deduplication, room isolation, Google authentication and user-verified socket cleanup |
+| EX21-T08 | Final regression and documentation | PASS | 541 regression tests, lint, build, documentation and environment protection verified |
 
 ## Git Commit Plan
 

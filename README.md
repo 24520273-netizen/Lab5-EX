@@ -145,3 +145,21 @@ See Sprint-2/README.md for integration details
 and verification evidence.
 
 Exercise 2.1 remains pending.
+
+## Exercise 2.1 - Killing the WebSocket Leak & Firebase v10+
+
+- Status: Completed.
+- Workspace: Exercise-2.1.
+- Automated tests: 134/134 passed.
+- Full Lab5 regression: 541/541 passed.
+- Real Pusher messages: 20/20 received.
+- Unique messages: 20.
+- Missing messages: 0.
+- Duplicate message rejection: PASS.
+- Room isolation and state preservation: PASS.
+- WebSocket cleanup: user verified.
+- Real Firebase Google sign-in and sign-out: PASS.
+- Exercise commits: 5.
+
+See Exercise-2.1/README.md and TEST_EVIDENCE.md
+for implementation details and verification evidence.
