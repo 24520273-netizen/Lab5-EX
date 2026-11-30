@@ -1,0 +1,229 @@
+﻿body {
+  min-width: 0;
+  min-height: 100dvh;
+}
+
+.app-shell {
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+}
+
+.app-shell main,
+.app-shell .panel,
+.app-shell .state-grid,
+.app-shell .navigation {
+  min-width: 0;
+}
+
+.app-shell pre {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.app-shell button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.evidence-container {
+  --evidence-surface: #182235;
+  --evidence-card: #243247;
+  --evidence-text: #f1f5f9;
+  --evidence-muted: #cbd5e1;
+  --evidence-border: #64748b;
+  --evidence-accent: #93c5fd;
+  --evidence-selected: #1d4ed8;
+  --evidence-selected-text: #ffffff;
+  --evidence-focus: #fbbf24;
+
+  container-name: evidence;
+  container-type: inline-size;
+
+  width: 100%;
+  min-width: 0;
+  margin-block: 24px;
+  padding: clamp(12px, 3vw, 24px);
+
+  border: 1px solid var(--evidence-border);
+  border-radius: 16px;
+  background: var(--evidence-surface);
+  color: var(--evidence-text);
+  overflow-wrap: anywhere;
+}
+
+:root[data-theme='light'] .evidence-container {
+  --evidence-surface: #ffffff;
+  --evidence-card: #f1f5f9;
+  --evidence-text: #0f172a;
+  --evidence-muted: #475569;
+  --evidence-border: #64748b;
+  --evidence-accent: #1d4ed8;
+  --evidence-selected: #1d4ed8;
+  --evidence-selected-text: #ffffff;
+  --evidence-focus: #1d4ed8;
+}
+
+.evidence-toolbar {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.evidence-toolbar h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 4cqi, 1.75rem);
+}
+
+.evidence-toolbar p {
+  margin: 0;
+  color: var(--evidence-muted);
+}
+
+.evidence-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.evidence-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(12px, 2cqi, 24px);
+  min-width: 0;
+}
+
+.evidence-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(12px, 2cqi, 20px);
+  border: 1px solid var(--evidence-border);
+  border-radius: 12px;
+  background: var(--evidence-card);
+  color: var(--evidence-text);
+}
+
+.evidence-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.evidence-card h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.evidence-card p,
+.evidence-card small {
+  margin: 0;
+  color: var(--evidence-muted);
+  line-height: 1.6;
+}
+
+.evidence-card small {
+  margin-top: auto;
+}
+
+.evidence-tag {
+  color: var(--evidence-accent);
+  font-weight: 700;
+}
+
+.evidence-demo-label {
+  padding: 4px 8px;
+  border: 1px solid var(--evidence-border);
+  border-radius: 6px;
+  color: var(--evidence-muted);
+  font-size: 0.75rem;
+}
+
+.evidence-container button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--evidence-border);
+  border-radius: 8px;
+  background: var(--evidence-card);
+  color: var(--evidence-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.evidence-container button[aria-pressed='true'] {
+  background: var(--evidence-selected);
+  color: var(--evidence-selected-text);
+  text-decoration: underline;
+}
+
+.evidence-container button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.evidence-container button:focus-visible {
+  outline: 3px solid var(--evidence-focus);
+  outline-offset: 3px;
+}
+
+.pagination-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.page-indicator {
+  color: var(--evidence-text);
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.evidence-empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--evidence-muted);
+}
+
+@container evidence (min-width: 520px) {
+  .evidence-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container evidence (min-width: 800px) {
+  .evidence-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container evidence (max-width: 360px) {
+  .pagination-controls {
+    justify-content: center;
+  }
+
+  .page-indicator {
+    flex-basis: 100%;
+    order: -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-shell > header {
+    flex-wrap: wrap;
+  }
+
+  .app-shell .navigation {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1212,3 +1212,30 @@ Manual browser verification results confirmed by the operator.
 - Public Pusher channels are not private authenticated channels.
 - Only synthetic demonstration messages should be used.
 - No durable broadcast retry queue or exactly-once guarantee.
+
+## EX31-CR-01 - Read-Only WebMCP Contracts
+
+- Classification: Controlled Reproduction.
+- Exercise: 3.1.
+- RED phase: 12 expected failures and 1 passing guard test.
+- Root cause: intentional query and registration skeletons.
+- GREEN phase: PENDING.
+- Chrome 158 native capability: verified by the operator.
+- Native tool registration and execution: PENDING.
+
+## Exercise 3.1 - WebMCP API Compatibility
+
+The original slide uses an earlier WebMCP interface.
+
+The selected implementation targets Chrome 158:
+
+- document.modelContext.
+- inputSchema.
+- annotations.readOnlyHint.
+- asynchronous registerTool.
+- AbortSignal-based unregistration.
+
+These documented API changes are compatibility adjustments,
+not observed AI hallucinations.
+
+Actual WebMCP implementation failures: NOT OBSERVED at this stage.
