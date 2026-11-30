@@ -1293,3 +1293,32 @@ No additional actual AI implementation failures were reported
 during Exercise 3.1.
 
 Final status: implementation and native tool verification complete.
+
+## EX32-CR-01 - Human Consent Contract
+
+- Classification: Controlled Reproduction.
+- Exercise: 3.2.
+- RED phase: 14 expected assertion failures.
+- Root cause: intentional fail-closed skeleton.
+- No unguarded network mutation was introduced.
+- GREEN phase: PENDING.
+
+## Exercise 3.2 - Native Consent Compatibility
+
+The operator verified Chrome 158 WebMCP capabilities.
+
+- Execution client available.
+- AbortSignal available.
+- client.requestUserInteraction: undefined.
+- document.modelContext.requestUserInteraction: undefined.
+
+The original slide consent method is unavailable in
+the tested browser environment.
+
+An accessible application confirmation dialog will
+preserve explicit human approval semantics.
+
+Native tool execution does not imply native consent API support.
+
+Deprecated UI dependencies: NOT OBSERVED.
+AF-05 unguarded autonomous execution: NOT OBSERVED.
