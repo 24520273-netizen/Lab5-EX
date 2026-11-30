@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 
 const VISIBILITY_THRESHOLD = 0.75
 const activePlaybackByRoot = new WeakMap()
@@ -7,6 +7,15 @@ export function ReelCard({ reel }) {
   const containerRef = useRef(null)
   const videoRef = useRef(null)
   const lifecycleRef = useRef(null)
+  const [isPlaying, setIsPlaying] = useState(false)
+  const [tickerPaused, setTickerPaused] = useState(false)
+
+  const telemetryText = [
+    'DEMO TELEMETRY',
+    reel.playerTag,
+    `${reel.fps} fps source`,
+    `${reel.verticalRecoilDeg} deg demo recoil`,
+  ].join(' | ')
 
   useEffect(() => {
     const container = containerRef.current
@@ -37,6 +46,14 @@ export function ReelCard({ reel }) {
 
     const controller = {
       desired: false,
+
+      toggle() {
+        if (controller.desired || !video.paused) {
+          controller.stop()
+        } else {
+          requestPlayback()
+        }
+      },
 
       stop() {
         requestId += 1
@@ -175,7 +192,13 @@ export function ReelCard({ reel }) {
         muted
         playsInline
         loop
-        controls
+        onPlay={event => {
+          setIsPlaying(!event.currentTarget.paused)
+        }}
+        onPause={event => {
+          setIsPlaying(!event.currentTarget.paused)
+        }}
+        onEnded={() => setIsPlaying(false)}
         preload="metadata"
         aria-label={`Synthetic video: ${reel.title}`}
       />
@@ -191,7 +214,8 @@ export function ReelCard({ reel }) {
           </span>
         </div>
 
-        <div className="reel-information">
+        <div className="reel-bottom">
+          <div className="reel-information">
           <h2 id={`title-${reel._id}`}>
             {reel.title}
           </h2>
@@ -205,6 +229,47 @@ export function ReelCard({ reel }) {
           <small>
             Reel ID: {reel._id}
           </small>
+          </div>
+
+          <div
+            className="reel-ticker"
+            data-paused={tickerPaused}
+          >
+            <div className="ticker-track">
+              <span className="ticker-group">
+                {telemetryText}
+              </span>
+
+              <span
+                className="ticker-group ticker-duplicate"
+                aria-hidden="true"
+              >
+                {telemetryText}
+              </span>
+            </div>
+          </div>
+
+          <div className="reel-actions">
+            <button
+              type="button"
+              className="reel-playback-button"
+              aria-label="Toggle reel playback"
+              aria-pressed={isPlaying}
+              onClick={() => lifecycleRef.current?.toggle()}
+            >
+              {isPlaying ? 'Pause' : 'Play'}
+            </button>
+
+            <button
+              type="button"
+              className="reel-ticker-button"
+              aria-label="Toggle telemetry animation"
+              aria-pressed={tickerPaused}
+              onClick={() => setTickerPaused(value => !value)}
+            >
+              {tickerPaused ? 'Resume ticker' : 'Pause ticker'}
+            </button>
+          </div>
         </div>
       </div>
     </article>

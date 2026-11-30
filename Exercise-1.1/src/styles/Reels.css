@@ -168,3 +168,143 @@
     padding: 12px;
   }
 }
+
+.reel-overlay {
+  padding: 16px;
+  gap: 8px;
+}
+
+.reel-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.reel-ticker {
+  overflow: hidden;
+  min-width: 0;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  background: #111827;
+  color: #fbbf24;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 12s linear infinite;
+}
+
+.ticker-group {
+  flex: 0 0 auto;
+  padding: 6px 24px 6px 12px;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.reel-ticker[data-paused="true"] .ticker-track {
+  animation: none;
+  transform: none;
+  width: 100%;
+}
+
+.reel-ticker[data-paused="true"] .ticker-group {
+  flex: 1;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.reel-ticker[data-paused="true"] .ticker-duplicate {
+  display: none;
+}
+
+.reel-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.reel-actions button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reel-actions .reel-playback-button {
+  background: #fbbf24;
+  border-color: #fbbf24;
+  color: #111827;
+}
+
+.reel-actions .reel-ticker-button {
+  background: #111827;
+  color: #f8fafc;
+}
+
+.reel-actions button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .reel-overlay {
+    padding: 10px;
+  }
+
+  .reel-bottom {
+    gap: 6px;
+  }
+
+  .reel-information {
+    padding: 10px;
+  }
+
+  .reel-actions button {
+    padding: 8px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+    transform: none;
+    width: 100%;
+  }
+
+  .ticker-group {
+    flex: 1;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .ticker-duplicate {
+    display: none;
+  }
+
+  .reels-feed {
+    scroll-behavior: auto;
+  }
+}

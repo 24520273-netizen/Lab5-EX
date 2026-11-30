@@ -1,4 +1,5 @@
-﻿import { StrictMode } from 'react'
+﻿import userEvent from '@testing-library/user-event'
+import { StrictMode } from 'react'
 import {
   afterEach,
   beforeEach,
@@ -302,5 +303,171 @@ describe('Reel playback lifecycle contract', () => {
     }
 
     expect(pause).toHaveBeenCalled()
+  })
+})
+
+describe('Accessible reel controls', () => {
+  it('uses a semantic button and reflects native media events', () => {
+    const { container } = renderCard()
+    const video = container.querySelector('video')
+
+    let paused = true
+
+    Object.defineProperty(video, 'paused', {
+      configurable: true,
+      get: () => paused,
+    })
+
+    const button = screen.getByRole('button', {
+      name: 'Toggle reel playback',
+    })
+
+    expect(button.tagName).toBe('BUTTON')
+    expect(button).toHaveAttribute('aria-pressed', 'false')
+
+    paused = false
+    fireEvent.play(video)
+
+    expect(button).toHaveAttribute('aria-pressed', 'true')
+    expect(button).toHaveTextContent('Pause')
+
+    paused = true
+    fireEvent.pause(video)
+
+    expect(button).toHaveAttribute('aria-pressed', 'false')
+    expect(button).toHaveTextContent('Play')
+  })
+
+  it('preserves manual pause while the reel remains visible', async () => {
+    const { container } = renderCard()
+    const video = container.querySelector('video')
+
+    let paused = true
+
+    Object.defineProperty(video, 'paused', {
+      configurable: true,
+      get: () => paused,
+    })
+
+    play.mockImplementation(function () {
+      paused = false
+      fireEvent.play(this)
+      return Promise.resolve()
+    })
+
+    pause.mockImplementation(function () {
+      paused = true
+      fireEvent.pause(this)
+    })
+
+    const observer = observers[0]
+
+    await emit(observer, 1, true)
+
+    const button = screen.getByRole('button', {
+      name: 'Toggle reel playback',
+    })
+
+    expect(button).toHaveAttribute('aria-pressed', 'true')
+
+    fireEvent.click(button)
+
+    expect(button).toHaveAttribute('aria-pressed', 'false')
+
+    play.mockClear()
+
+    await emit(observer, 0.9, true)
+
+    expect(play).not.toHaveBeenCalled()
+
+    await emit(observer, 0, false)
+    await emit(observer, 1, true)
+
+    expect(play).toHaveBeenCalledTimes(1)
+  })
+
+  it('allows keyboard playback retry after autoplay rejection', async () => {
+    play.mockRejectedValueOnce(
+      new DOMException('Autoplay blocked', 'NotAllowedError')
+    )
+
+    const user = userEvent.setup()
+
+    renderCard()
+
+    await emit(observers[0], 1, true)
+
+    const button = screen.getByRole('button', {
+      name: 'Toggle reel playback',
+    })
+
+    expect(button).toHaveAttribute('aria-pressed', 'false')
+
+    button.focus()
+
+    expect(button).toHaveFocus()
+
+    await user.keyboard('{Enter}')
+
+    expect(play).toHaveBeenCalledTimes(2)
+  })
+
+  it('cancels pending playback when the user presses pause', async () => {
+    let resolvePlayback
+
+    play.mockImplementationOnce(
+      () => new Promise(resolve => {
+        resolvePlayback = resolve
+      })
+    )
+
+    renderCard()
+
+    act(() => {
+      observers[0].emit(1, true)
+    })
+
+    const button = screen.getByRole('button', {
+      name: 'Toggle reel playback',
+    })
+
+    fireEvent.click(button)
+
+    expect(pause).toHaveBeenCalled()
+
+    pause.mockClear()
+
+    await act(async () => {
+      resolvePlayback()
+    })
+
+    expect(pause).toHaveBeenCalled()
+    expect(button).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('toggles the ticker and hides duplicate text from assistive technology', () => {
+    const { container } = renderCard()
+
+    const button = screen.getByRole('button', {
+      name: 'Toggle telemetry animation',
+    })
+
+    const ticker = container.querySelector('.reel-ticker')
+    const duplicate = container.querySelector('.ticker-duplicate')
+
+    expect(duplicate).toHaveAttribute('aria-hidden', 'true')
+    expect(ticker).toHaveAttribute('data-paused', 'false')
+    expect(button).toHaveAttribute('aria-pressed', 'false')
+
+    fireEvent.click(button)
+
+    expect(ticker).toHaveAttribute('data-paused', 'true')
+    expect(button).toHaveAttribute('aria-pressed', 'true')
+    expect(button).toHaveTextContent('Resume ticker')
+
+    fireEvent.click(button)
+
+    expect(ticker).toHaveAttribute('data-paused', 'false')
+    expect(button).toHaveAttribute('aria-pressed', 'false')
   })
 })
