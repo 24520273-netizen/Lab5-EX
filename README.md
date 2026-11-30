@@ -102,7 +102,7 @@ Performance results are session-specific observations.
 
 See Exercise-1.1/README.md for detailed evidence.
 
-Exercise 1.2 is completed. Sprint 2 remains pending.
+Exercise 1.2 is completed. Sprint 2 is completed. Exercise 2.1 remains pending.
 
 ## Exercise 1.2 - Atomic Endorsement API
 
@@ -121,4 +121,27 @@ Workspace: Exercise-1.2/server.
 
 See Exercise-1.2/README.md for verification details.
 
-Sprint 2 remains pending.
+Sprint 2 is completed. Exercise 2.1 remains pending.
+
+## Sprint 2 - Full-Stack Reels
+
+Status: PASS.
+
+Workspace: Sprint-2.
+
+Backend: Exercise-1.2/server.
+
+- Server-backed reel loading.
+- Stable MongoDB ObjectIds.
+- Atomic endorsement API integration.
+- Server-confirmed counter updates.
+- Rapid scrolling and offscreen pause verified.
+- Video playback preserved after endorsement.
+- 109/109 Sprint 2 frontend tests passed.
+- 50 concurrent requests and zero lost updates.
+- Final regression: 407/407 tests passed.
+
+See Sprint-2/README.md for integration details
+and verification evidence.
+
+Exercise 2.1 remains pending.
