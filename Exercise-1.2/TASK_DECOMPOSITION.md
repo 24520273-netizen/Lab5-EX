@@ -67,10 +67,10 @@ operations are forbidden.
 |---|---|---|---|
 | EX12-T01 | Backend setup | PASS | Express 5, Mongoose 8, MongoDB ping and ESLint verified |
 | EX12-T02 | Schema and REST contract tests | PASS | TDD RED and GREEN verified; 9/9 contract tests passed |
-| EX12-T03 | Database connection and schema | IN PROGRESS | Connection module and schema implemented; persisted schema verification pending |
-| EX12-T04 | Atomic endorsement endpoint | IN PROGRESS | Mock-based API contract passed; real MongoDB verification pending |
-| EX12-T05 | Seed and manual API verification | IN PROGRESS | Idempotent seed script implemented; execution pending |
-| EX12-T06 | Atomic concurrency verification | TODO | 50 concurrent requests |
+| EX12-T03 | Database connection and schema | PASS | Real MongoDB persistence, timestamps, numeric endorsements and compound index verified |
+| EX12-T04 | Atomic endorsement endpoint | PASS | HTTP contracts and real database updates verified |
+| EX12-T05 | Seed and manual API verification | PASS | Three synthetic reels, repeated seed and manual REST requests verified |
+| EX12-T06 | Atomic concurrency verification | PASS | 50 concurrent requests, final counter 50, zero lost updates |
 | EX12-T07 | Final regression and documentation | TODO | Final verification |
 
 ## AI Failure Audit

@@ -474,9 +474,76 @@ Generate with AI. Verify with Engineering.
 - Root cause: Schema fields, validation, indexes and API routes have not been implemented.
 - RED phase: VERIFIED.
 - GREEN phase: VERIFIED. All 9 contract tests passed.
-- Real MongoDB concurrency verification: PENDING.
+- Real MongoDB concurrency verification: VERIFIED. 50 successful requests, final endorsements 50, zero lost updates.
 
 Mock-based API contract tests do not establish
 atomic concurrency correctness.
 
 These intentional RED failures are not AI hallucinations.
+
+## EX12-AF-01 - PowerShell JSON Array Verification Failure
+
+- Exercise: 1.2.
+- Classification: Actual AI-generated verification script failure.
+- Failure prompt: Provide a PowerShell script to verify the seeded reels and atomic endorsement REST endpoint.
+
+### Broken Snippets
+
+    $reels = @(Invoke-RestMethod -Uri "$baseUrl/api/v2/reels" -Method Get)
+
+The first attempted correction also failed:
+
+    $reels = @((curl.exe -fsS "$baseUrl/api/v2/reels") | ConvertFrom-Json)
+
+### Observed Failure
+
+Both scripts reported Unexpected synthetic reel count.
+
+Independent raw HTTP verification returned HTTP 200
+with three valid reel documents.
+
+A direct MongoDB query confirmed three persisted records.
+
+### Root Cause
+
+The verification script did not reliably handle JSON
+array enumeration in Windows PowerShell.
+
+The precise runtime enumeration mechanism was not
+independently isolated.
+
+The backend and seed data were verified independently.
+
+### Corrected Code Contract
+
+Use native Node.js fetch(), response.json(),
+Array.isArray(), Array.filter() and strict assertions.
+
+Do not modify a working backend to compensate for
+an unreliable verification script.
+
+### Corrected Diff
+
+    - $reels = @(Invoke-RestMethod -Uri "$baseUrl/api/v2/reels" -Method Get)
+    - $demoReels = @($reels | Where-Object { ... })
+    + const response = await fetch(`${baseUrl}/api/v2/reels`)
+    + assert.equal(response.status, 200)
+    + const reels = await response.json()
+    + assert.ok(Array.isArray(reels))
+    + const demoReels = reels.filter(reel =>
+    +   reel.synthetic === true &&
+    +   /^\/videos\/reel-0[1-3]\.mp4$/.test(reel.videoUrl)
+    + )
+    + assert.equal(demoReels.length, 3)
+
+### Verification
+
+- Raw HTTP response: HTTP 200, three reel documents.
+- Direct MongoDB query: three documents.
+- Repeated seed: zero inserted, three preserved.
+- Corrected Node.js REST verification: developer-confirmed PASS.
+- Real MongoDB integration suite: PASS.
+
+Status: RESOLVED.
+
+No backend source correction was required.
