@@ -7,7 +7,7 @@
 | Exercise 0.1: Pure useReducer & Split Context | PASS |
 | Exercise 0.2: Zero-Effect Pagination & Container Queries | PASS |
 | Sprint 1: Evidence Dashboard Shell | PASS |
-| Exercise 1.1: 60fps Vertical Reels & IntersectionObserver | IN PROGRESS |
+| Exercise 1.1: 60fps Vertical Reels & IntersectionObserver | PASS |
 | Exercise 1.2: Express 5 & Mongoose 8 Atomic $inc | TODO |
 | Sprint 2: Handcam POV Reels & Atomic Petition Counter | TODO |
 | Exercise 2.1: Leak-Free WebSocket & Firebase v10+ | TODO |

@@ -111,11 +111,11 @@ of browser rendering and animation performance.
 | EX11-T01 | Project inspection | Inspect Sprint 1 and baseline | Existing architecture and regression checks verified | PASS | Baseline tests passed; AppProvider, reducer, navigation and StrictMode inspected |
 | EX11-T02 | Playback contract | Define data and media lifecycle | Contracts documented before implementation | PASS | Exercise contract documented |
 | EX11-T03 | Video assets | Local synthetic demo videos | Valid playable assets and verified source frame rate | PASS | Three local H.264 MP4 files; 360x640; 60fps source metadata; SHA256 verified; browser playback confirmed by developer |
-| EX11-T04 | Vertical reels layout | Native scroll snap, 100dvh and cover | Responsive feed and stable video dimensions | IN PROGRESS | Desktop screenshots reviewed; three reel positions displayed; 87/87 tests passed; mobile verification pending |
-| EX11-T05 | Playback lifecycle | Observer threshold, rejection handling and cleanup | Autoplay and offscreen pause verified | PASS | TDD GREEN verified; automated lifecycle tests passed; browser autoplay, offscreen pause and rapid scrolling confirmed by developer |
-| EX11-T06 | Accessible controls | Playback button, marquee and reduced motion | Accessible controls and motion behavior verified | IN PROGRESS | Automated tests passed; developer reported successful manual checks; final responsive and reduced-motion evidence pending |
-| EX11-T07 | Performance verification | Playback, scrolling, responsive layout and CLS | Actual browser measurements documented | TODO | Pending |
-| EX11-T08 | Final verification | Regression, documentation and audit | Acceptance criteria verified and repository clean | TODO | Pending |
+| EX11-T04 | Vertical reels layout | Native scroll snap, 100dvh and cover | Responsive feed and stable video dimensions | PASS | Desktop and mobile layouts verified at four viewport widths; native scroll snap and cover confirmed |
+| EX11-T05 | Playback lifecycle | Observer threshold, rejection handling and cleanup | Autoplay and offscreen pause verified | PASS | Lifecycle tests passed; autoplay, offscreen pause, rapid scrolling and cleanup verified |
+| EX11-T06 | Accessible controls | Playback button, marquee and reduced motion | Accessible controls and motion behavior verified | PASS | Accessible controls, touch targets, native marquee and reduced motion verified; Lighthouse Snapshot 20/20 |
+| EX11-T07 | Performance verification | Playback, scrolling, responsive layout and CLS | Actual browser measurements documented | PASS | Observed UI FPS 92.2; CLS 0.00; 3 dropped frames out of 3368; measurement limitations documented |
+| EX11-T08 | Final verification | Regression, documentation and audit | Acceptance criteria verified and repository clean | PASS | Final regression tests, lint, builds, documentation and preservation checks completed |
 
 ## Performance Targets
 

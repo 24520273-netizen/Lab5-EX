@@ -79,4 +79,27 @@ Development:
     npm.cmd ci
     npm.cmd run dev
 
-Exercise 1.1 and subsequent milestones remain pending.
+Exercise 1.1 is completed. Exercise 1.2 and subsequent milestones remain pending.
+
+## Exercise 1.1 - Vertical Reels
+
+Status: PASS.
+
+Workspace: Exercise-1.1.
+
+- Native vertical scroll snapping.
+- IntersectionObserver autoplay and offscreen pause.
+- Accessible playback controls.
+- CSS marquee and reduced-motion support.
+- 102/102 automated tests passed.
+- Total regression tests: 284/284 passed.
+- Observed UI frame rate: 92.2 fps.
+- Recorded CLS: 0.00.
+- Lighthouse Accessibility Snapshot: 20/20.
+- Overall dropped frame rate: 0.089%.
+
+Performance results are session-specific observations.
+
+See Exercise-1.1/README.md for detailed evidence.
+
+Exercise 1.2 remains pending.

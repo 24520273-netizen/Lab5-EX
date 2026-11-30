@@ -385,3 +385,77 @@ Existing assertions and production reducer behavior were preserved.
 - GREEN phase: VERIFIED.
 
 These intentional failures are not AI hallucinations.
+
+## Exercise 1.1 - Final Audit
+
+### Mandatory Hallucination Categories
+
+| Category | Status |
+|---|---|
+| AF-01 Reactive Loop WebSocket | NOT OBSERVED |
+| AF-02 Deprecated Firebase Namespaces | NOT OBSERVED |
+| AF-03 Obsolete Mongoose Callbacks | NOT OBSERVED |
+| AF-04 Dead UI Dependencies | NOT OBSERVED |
+| AF-05 Unguarded Autonomous Agent Execution | NOT OBSERVED |
+
+### Actual Failure Records
+
+- EX11-AF-01: Stale global roadmap status.
+- EX11-AF-02: Evidence navigation regression test.
+- Both previously recorded failures were resolved.
+
+### Controlled Reproduction
+
+- EX11-CR-01: Playback lifecycle TDD.
+- RED: 87 passed and 10 expected failures.
+- GREEN: 97/97 passed.
+- Final expanded suite: 102/102 passed.
+
+Intentional RED failures are not AI hallucinations.
+
+### Architecture Verification
+
+- No deprecated UI libraries introduced.
+- Pure reducer and Split Context preserved.
+- IntersectionObserver cleanup implemented.
+- Playback promise rejection handled.
+- Visibility threshold checked explicitly.
+- Stale playback protection implemented.
+- Accessible controls use native semantic buttons.
+- CSS marquee supports reduced motion.
+- Previous workspaces remain unchanged.
+
+### Engineering Evidence
+
+- Total regression tests: 284/284 PASS.
+- ESLint and production builds: PASS.
+- Observed UI rendering: 92.2 fps.
+- Recorded CLS: 0.00.
+- Dropped frames: 3 out of 3368.
+- Lighthouse Accessibility Snapshot: 20/20.
+- Responsive and reduced-motion checks: developer confirmed.
+
+### Browser Observation
+
+An initial all-paused playback state was observed.
+The cause was not conclusively established.
+
+After remounting the Reels tab, the first reel played
+automatically and offscreen reels remained paused.
+Subsequent scrolling checks were confirmed by the developer.
+
+No unsupported root cause or corrected diff is claimed
+for this observation.
+
+### Measurement Integrity
+
+Source video frame rate, UI rendering frame rate and
+video playback quality are separate measurements.
+
+The observed 92.2 fps is not a sustained performance guarantee.
+
+No fabricated failures or verification results were introduced.
+
+Status: COMPLETED.
+
+Generate with AI. Verify with Engineering.
