@@ -26,7 +26,7 @@ function describeAuthError(error) {
       return 'Google sign-in is not enabled.'
 
     default:
-      return 'Authentication failed. Please try again.'
+      return `Authentication failed (${error?.code ?? 'unknown'}). Please try again.`
   }
 }
 

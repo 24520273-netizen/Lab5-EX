@@ -875,9 +875,9 @@ been implemented.
 - Command: npm.cmd run test.
 - RED phase: VERIFIED.
 - GREEN phase: VERIFIED (134/134 automated tests passed).
-- Real Pusher connection verification: PENDING.
-- Real 20-message WebSocket verification: PENDING.
-- Real Firebase Google Login: PENDING.
+- Real Pusher connection verification: PASS.
+- Real 20-message WebSocket verification: PASS (20 received, 20 unique, 0 missing).
+- Real Firebase Google Login: PASS.
 
 Mock-based tests do not establish real service connectivity.
 
@@ -962,4 +962,56 @@ these warnings.
 - ESLint: PASS.
 - Production build: PASS.
 - Real WebSocket lifecycle verification: PENDING.
-- Real Firebase Google authentication: PENDING.
+- Real Firebase Google authentication: PASS.
+
+## EX21-AF-02 - Invalid Firebase API Key
+
+- Exercise: 2.1.
+- Classification: Actual AI Configuration Failure.
+- Phase: Step 3 - Real Service Verification.
+
+### Failure Prompt
+
+Configure Firebase environment variables using
+the Firebase Console configuration screenshot.
+
+### Observed Error
+
+    auth/api-key-not-valid.-please-pass-a-valid-api-key.
+
+### Root Cause
+
+The Firebase API key transcribed from the screenshot
+was invalid.
+
+The environment presence check passed because
+it verified configuration presence, not validity.
+
+### Corrected Diff
+
+    - VITE_FIREBASE_API_KEY=[incorrect transcription]
+    + VITE_FIREBASE_API_KEY=[verified console value]
+
+The authentication error handler was also updated
+to display the Firebase error code.
+
+### Correction
+
+- Copy the API key directly from Firebase Console.
+- Update the ignored local .env file.
+- Restart the Vite development server.
+- Retry real Google authentication.
+
+### Verification
+
+- Real Google sign-in: PASS (user confirmed).
+- No Firebase project recreation required.
+- No credentials committed to Git.
+
+### Prevention
+
+Copy configuration values directly from the provider
+instead of transcribing screenshots.
+
+Validate real service connectivity in addition
+to environment variable presence.
