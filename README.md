@@ -79,7 +79,7 @@ Development:
     npm.cmd ci
     npm.cmd run dev
 
-Exercise 1.1 is completed. Exercise 1.2 and subsequent milestones remain pending.
+Exercise 1.1 is completed. Exercise 1.2 is completed. Subsequent milestones remain pending.
 
 ## Exercise 1.1 - Vertical Reels
 
@@ -102,4 +102,23 @@ Performance results are session-specific observations.
 
 See Exercise-1.1/README.md for detailed evidence.
 
-Exercise 1.2 remains pending.
+Exercise 1.2 is completed. Sprint 2 remains pending.
+
+## Exercise 1.2 - Atomic Endorsement API
+
+Status: PASS.
+
+Workspace: Exercise-1.2/server.
+
+- Express 5.3.0 and Mongoose 8.24.11.
+- Numeric endorsements and atomic $inc.
+- 14/14 backend tests passed.
+- Real MongoDB integration verified.
+- 50 concurrent requests succeeded.
+- Final endorsements: 50.
+- Lost updates: 0.
+- Previous workspaces preserved.
+
+See Exercise-1.2/README.md for verification details.
+
+Sprint 2 remains pending.

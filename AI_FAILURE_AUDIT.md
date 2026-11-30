@@ -547,3 +547,55 @@ an unreliable verification script.
 Status: RESOLVED.
 
 No backend source correction was required.
+
+## Exercise 1.2 - Final Audit
+
+| Category | Status |
+|---|---|
+| AF-01 Reactive Loop WebSocket | NOT OBSERVED |
+| AF-02 Deprecated Firebase Namespaces | NOT OBSERVED |
+| AF-03 Obsolete Mongoose Callbacks | NOT OBSERVED |
+| AF-04 Dead UI Dependencies | NOT OBSERVED |
+| AF-05 Unguarded Autonomous Agent Execution | NOT OBSERVED |
+
+These statuses apply only to Exercise 1.2.
+
+### Actual AI Failure
+
+EX12-AF-01: PowerShell JSON verification failure.
+
+Corrected using Node.js fetch and strict assertions.
+
+Status: RESOLVED.
+
+### Controlled Reproduction
+
+EX12-CR-01:
+
+- RED: 9 expected failures.
+- GREEN: 9/9 contract tests passed.
+- Real MongoDB integration: 5/5 passed.
+- Total backend tests: 14/14 passed.
+
+Intentional RED failures are not AI hallucinations.
+
+### Final Engineering Evidence
+
+- Express 5.3.0.
+- Mongoose 8.24.11.
+- Atomic $inc contract verified.
+- Real MongoDB test database isolated.
+- Concurrent requests: 50.
+- Successful requests: 50.
+- Final endorsements: 50.
+- Lost updates: 0.
+- ESLint and regression verification passed.
+- Environment and forbidden pattern checks passed.
+- Previous workspaces preserved.
+
+Static checks do not constitute a comprehensive
+security audit.
+
+Status: COMPLETED.
+
+Generate with AI. Verify with Engineering.

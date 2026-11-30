@@ -8,7 +8,7 @@
 | Exercise 0.2: Zero-Effect Pagination & Container Queries | PASS |
 | Sprint 1: Evidence Dashboard Shell | PASS |
 | Exercise 1.1: 60fps Vertical Reels & IntersectionObserver | PASS |
-| Exercise 1.2: Express 5 & Mongoose 8 Atomic $inc | IN PROGRESS |
+| Exercise 1.2: Express 5 & Mongoose 8 Atomic $inc | PASS |
 | Sprint 2: Handcam POV Reels & Atomic Petition Counter | TODO |
 | Exercise 2.1: Leak-Free WebSocket & Firebase v10+ | TODO |
 | Exercise 2.2: MongoDB Change Streams & Token-Verified API | TODO |
