@@ -1,5 +1,5 @@
-﻿import { describe, expect, it } from 'vitest'
-import { render, screen, within } from '@testing-library/react'
+﻿import {vi, afterEach, beforeEach,  describe, expect, it } from 'vitest'
+import {render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from '../App'
 import { AppProvider } from '../context/AppProvider'
@@ -21,14 +21,14 @@ function renderApplication() {
 }
 
 describe('Vertical reels layout', () => {
-  it('renders every reel in dataset order', () => {
+  it('renders every reel in dataset order', async () => {
     render(<ReelsFeed />)
 
     const feed = screen.getByRole('region', {
       name: 'Vertical reels feed',
     })
 
-    const cards = within(feed).getAllByRole('article')
+    const cards = await within(feed).findAllByRole('article')
 
     expect(cards).toHaveLength(reels.length)
 
@@ -124,4 +124,31 @@ describe('Vertical reels layout', () => {
       document.documentElement.dataset.theme
     ).toBe('light')
   })
+})
+
+const backendReelFixtures = reels.map((reel, index) => ({
+  ...reel,
+  _id: (index + 1).toString(16).padStart(24, '0'),
+}))
+
+function mockBackendReels() {
+  vi.stubGlobal('fetch', vi.fn(async (url) => {
+    if (url !== '/api/v2/reels') {
+      throw new Error(`Unexpected API request: ${url}`)
+    }
+
+    return {
+      ok: true,
+      status: 200,
+      json: async () => backendReelFixtures,
+    }
+  }))
+}
+
+beforeEach(() => {
+  mockBackendReels()
+})
+
+afterEach(() => {
+  vi.unstubAllGlobals()
 })

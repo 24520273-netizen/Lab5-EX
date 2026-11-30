@@ -629,9 +629,136 @@ The new tests define:
 ### Verification
 
 - RED phase: VERIFIED.
-- GREEN phase: PENDING.
+- GREEN phase: VERIFIED. Seven integration tests and 109 total frontend tests passed.
 - Browser rapid scrolling verification: PENDING.
 - Real MongoDB concurrency verification: PENDING.
 
 Intentional RED failures are controlled TDD failures,
 not AI hallucinations.
+
+## S2-AF-01 - Static-to-Async Test Fixture Regression
+
+- Sprint: 2.
+- Classification: Actual AI-generated regression.
+- Failure prompt: Integrate the existing Reels frontend with the backend while preserving all regression tests.
+
+### Observed Failure
+
+- Seven new integration tests passed.
+- Two existing regression tests failed.
+- Total result: 107 passed, 2 failed.
+
+Affected files:
+
+- ReelCard.test.jsx.
+- ReelsFeed.test.jsx.
+
+### Root Cause
+
+Existing regression tests assumed synchronous rendering
+from a static dataset.
+
+Backend integration introduced asynchronous reel loading.
+
+The tests attempted to inspect cards and observers
+before the API data became available.
+
+### Corrected Diff
+
+    - const cards = within(feed).getAllByRole('article')
+    + const cards = await within(feed).findAllByRole('article')
+
+    - expect(observers).toHaveLength(reels.length)
+    + await waitFor(() => {
+    +   expect(observers).toHaveLength(reels.length)
+    + })
+
+Mock GET responses now contain valid MongoDB ObjectIds.
+
+The original behavioral assertions are preserved.
+
+### Verification
+
+- Seven integration tests passed.
+- All 109 frontend tests passed after correction.
+- Existing playback implementation preserved.
+
+Status: RESOLVED.
+
+## S2-AF-02 - Unused Test Import
+
+- Sprint: 2.
+- Classification: Actual AI-generated lint failure.
+- Failure prompt: Correct the asynchronous regression test fixtures.
+
+### Observed Failure
+
+ESLint reported an unused waitFor import
+in ReelsFeed.test.jsx.
+
+### Root Cause
+
+The correction script added waitFor to both test files,
+although ReelsFeed.test.jsx used findAllByRole instead.
+
+### Corrected Diff
+
+    - import { waitFor, ... }
+    + import { ... }
+
+Only the unused import was removed.
+
+ReelCard.test.jsx retains waitFor.
+
+### Verification
+
+ESLint and frontend regression tests passed.
+
+Status: RESOLVED.
+
+## S2-AF-03 - Generated Whitespace Failure
+
+- Sprint: 2.
+- Classification: Actual AI-generated formatting failure.
+- Failure prompt: Apply integration and regression test changes through PowerShell.
+
+### Observed Failure
+
+git diff --check reported:
+
+- ReelCard.test.jsx: trailing whitespace.
+- Reels.css: additional blank line at EOF.
+
+### Root Cause
+
+Automated import insertion and CSS appending introduced
+unnecessary whitespace.
+
+### Corrected Diff
+
+    - import {waitFor, [trailing space]
+    + import {waitFor,
+
+The additional blank line at the end of Reels.css
+was removed.
+
+### Verification
+
+- git diff --check passed.
+- ESLint passed.
+- 109 frontend tests passed.
+- Production build passed.
+
+Status: RESOLVED.
+
+### Workspace Observation
+
+Three unexpected untracked root-level artifacts were
+observed during Git verification.
+
+Their precise origin was not established.
+
+They were moved to a temporary backup location.
+
+No previous exercise assets or new implementation
+files were deleted.

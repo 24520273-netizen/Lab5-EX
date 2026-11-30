@@ -45,10 +45,10 @@ Real MongoDB concurrency verification is mandatory.
 | ID | Objective | Status | Verification |
 |---|---|---|---|
 | S2-T01 | Workspace and API baseline | PASS | API baseline and 102 existing frontend tests verified |
-| S2-T02 | Integration contract tests | IN PROGRESS | RED verified: 7 expected failures; GREEN pending |
-| S2-T03 | Fetch reels and stable MongoDB IDs | TODO | Frontend integration tests |
-| S2-T04 | Server-confirmed endorsement counter | TODO | PATCH success and failure tests |
-| S2-T05 | Playback lifecycle preservation | TODO | Observer and browser verification |
+| S2-T02 | Integration contract tests | PASS | RED and GREEN verified; 7/7 integration tests passed |
+| S2-T03 | Fetch reels and stable MongoDB IDs | PASS | Backend fetching and ObjectId contracts verified |
+| S2-T04 | Server-confirmed endorsement counter | IN PROGRESS | Automated PATCH, error recovery and pending protection passed; browser verification pending |
+| S2-T05 | Playback lifecycle preservation | IN PROGRESS | Observer and video identity tests passed; rapid scrolling verification pending |
 | S2-T06 | Real MongoDB atomic concurrency | TODO | 50 concurrent PATCH requests |
 | S2-T07 | Final regression and documentation | TODO | Lint, tests, build and audit |
 

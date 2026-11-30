@@ -1,9 +1,10 @@
-﻿import { useEffect, useRef, useState } from 'react'
+﻿import { EndorsementControl } from './EndorsementControl.jsx'
+import { useEffect, useRef, useState } from 'react'
 
 const VISIBILITY_THRESHOLD = 0.75
 const activePlaybackByRoot = new WeakMap()
 
-export function ReelCard({ reel }) {
+export function ReelCard({ reel, onEndorsed }) {
   const containerRef = useRef(null)
   const videoRef = useRef(null)
   const lifecycleRef = useRef(null)
@@ -249,7 +250,13 @@ export function ReelCard({ reel }) {
             </div>
           </div>
 
-          <div className="reel-actions">
+          {onEndorsed && (
+          <EndorsementControl
+            reel={reel}
+            onEndorsed={onEndorsed}
+          />
+        )}
+        <div className="reel-actions">
             <button
               type="button"
               className="reel-playback-button"

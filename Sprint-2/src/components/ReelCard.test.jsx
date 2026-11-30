@@ -1,4 +1,4 @@
-﻿import userEvent from '@testing-library/user-event'
+import userEvent from '@testing-library/user-event'
 import { StrictMode } from 'react'
 import {
   afterEach,
@@ -8,7 +8,7 @@ import {
   it,
   vi,
 } from 'vitest'
-import {
+import {waitFor,
   act,
   cleanup,
   fireEvent,
@@ -278,7 +278,9 @@ describe('Reel playback lifecycle contract', () => {
       </AppProvider>
     )
 
-    expect(observers).toHaveLength(reels.length)
+    await waitFor(() => {
+      expect(observers).toHaveLength(reels.length)
+    })
 
     await emit(observers[0], 1, true)
 
@@ -470,4 +472,31 @@ describe('Accessible reel controls', () => {
     expect(ticker).toHaveAttribute('data-paused', 'false')
     expect(button).toHaveAttribute('aria-pressed', 'false')
   })
+})
+
+const backendReelFixtures = reels.map((reel, index) => ({
+  ...reel,
+  _id: (index + 1).toString(16).padStart(24, '0'),
+}))
+
+function mockBackendReels() {
+  vi.stubGlobal('fetch', vi.fn(async (url) => {
+    if (url !== '/api/v2/reels') {
+      throw new Error(`Unexpected API request: ${url}`)
+    }
+
+    return {
+      ok: true,
+      status: 200,
+      json: async () => backendReelFixtures,
+    }
+  }))
+}
+
+beforeEach(() => {
+  mockBackendReels()
+})
+
+afterEach(() => {
+  vi.unstubAllGlobals()
 })
