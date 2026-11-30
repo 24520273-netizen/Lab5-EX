@@ -163,3 +163,17 @@ Exercise 2.1 remains pending.
 
 See Exercise-2.1/README.md and TEST_EVIDENCE.md
 for implementation details and verification evidence.
+
+## Exercise 2.2 - MongoDB Change Streams and Token-Verified API
+
+Completed authenticated realtime chat with Firebase ID token
+verification, MongoDB persistence, Change Streams and Pusher.
+
+- Isolated MongoDB replica set.
+- Server-controlled sender identity and role.
+- Two-client realtime verification.
+- 20 unique stress test messages with zero duplicates.
+- Backend and frontend verification passed.
+
+See [Exercise 2.2](Exercise-2.2/README.md) and
+[verification evidence](Exercise-2.2/TEST_EVIDENCE.md).

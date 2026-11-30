@@ -50,7 +50,7 @@ React Chat -> Firebase ID Token -> Express API
 | EX22-T06 | Resilient Change Stream broadcasting | PASS - real Pusher broadcasting |
 | EX22-T07 | Authenticated frontend integration | PASS |
 | EX22-T08 | Real end-to-end verification | PASS |
-| EX22-T09 | Final regression and audit | TODO |
+| EX22-T09 | Final regression and audit | PASS |
 
 ## Commit Plan
 
