@@ -830,3 +830,56 @@ No new sustained FPS or CLS claim is made.
 Status: COMPLETED.
 
 Generate with AI. Verify with Engineering.
+
+## EX21-CR-01 - Realtime and Authentication TDD
+
+- Exercise: 2.1.
+- Classification: Controlled Reproduction.
+- Objective: Define realtime lifecycle, pure reducer and authentication contracts before implementation.
+
+### RED Phase
+
+| Test Suite | Result |
+|---|---|
+| Existing Sprint 2 regression | 109 passed |
+| WebSocket lifecycle | 7 expected failures |
+| Realtime reducer | 4 expected failures |
+| Firebase authentication | 6 expected failures |
+| Total | 109 passed, 17 failed |
+
+### Root Cause
+
+The realtime hook and Firebase authentication
+modules are intentional skeleton implementations.
+
+The APPEND_MESSAGE reducer action has not yet
+been implemented.
+
+### Required Code Contracts
+
+- Stable WebSocket dependencies: [roomId, dispatch].
+- No messages in the dependency array.
+- Subscribe to room-${roomId}.
+- Bind the chat-message event.
+- Dispatch APPEND_MESSAGE.
+- Immutable and deduplicated message state.
+- channel.unbind_all() cleanup.
+- pusher.unsubscribe() cleanup.
+- pusher.disconnect() cleanup.
+- Firebase Modular SDK.
+- Google signInWithPopup().
+- Auth listener cleanup.
+
+### Verification
+
+- Command: npm.cmd run test.
+- RED phase: VERIFIED.
+- GREEN phase: PENDING.
+- Real Pusher connection verification: PENDING.
+- Real 20-message WebSocket verification: PENDING.
+- Real Firebase Google Login: PENDING.
+
+Mock-based tests do not establish real service connectivity.
+
+Intentional RED failures are controlled TDD failures,
+not AI hallucinations.

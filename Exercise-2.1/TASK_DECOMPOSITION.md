@@ -109,8 +109,8 @@ Mock tests are not substitutes for real service evidence.
 | ID | Objective | Status | Verification |
 |---|---|---|---|
 | EX21-T01 | Workspace and dependency setup | PASS | Baseline tests, lint and build passed |
-| EX21-T02 | Service and environment configuration | IN PROGRESS | Public configuration verified; real connectivity pending |
-| EX21-T03 | Lifecycle and authentication contracts | TODO | RED and GREEN tests |
+| EX21-T02 | Service and environment configuration | IN PROGRESS | Pusher and Firebase configured; real connectivity pending |
+| EX21-T03 | Lifecycle and authentication contracts | IN PROGRESS | RED verified: 109 passed, 17 expected failures; GREEN pending |
 | EX21-T04 | Pure message reducer | TODO | Immutable and deduplicated state |
 | EX21-T05 | Leak-free realtime hook | TODO | Subscription lifecycle tests |
 | EX21-T06 | Firebase modular authentication and chat UI | TODO | Auth and UI tests |
