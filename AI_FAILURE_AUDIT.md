@@ -368,3 +368,20 @@ await user.click(screen.getByRole('button', { name: 'Next' }))
 ```
 
 Existing assertions and production reducer behavior were preserved.
+
+## EX11-CR-01 - Playback Lifecycle TDD RED Phase
+
+- Exercise: 1.1.
+- Classification: Controlled Reproduction.
+- Objective: Define playback lifecycle requirements before implementation.
+- Target: src/components/ReelCard.test.jsx.
+- Verification command: npm.cmd run test -- src/components/ReelCard.test.jsx
+- Expected result: 10 failed tests.
+- Observed result: 10 failed tests.
+- Failure reason: IntersectionObserver has not been implemented.
+- Full regression suite: 87 passed, 10 expected failures.
+- ESLint: PASS.
+- RED phase: VERIFIED.
+- GREEN phase: PENDING.
+
+These intentional failures are not AI hallucinations.
