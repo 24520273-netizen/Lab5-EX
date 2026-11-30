@@ -66,10 +66,10 @@ operations are forbidden.
 | ID | Objective | Status | Verification |
 |---|---|---|---|
 | EX12-T01 | Backend setup | PASS | Express 5, Mongoose 8, MongoDB ping and ESLint verified |
-| EX12-T02 | Schema and REST contract tests | IN PROGRESS | RED verified: 9 expected failures; GREEN pending |
-| EX12-T03 | Database connection and schema | TODO | Real MongoDB connection |
-| EX12-T04 | Atomic endorsement endpoint | TODO | API contract tests |
-| EX12-T05 | Seed and manual API verification | TODO | Real HTTP requests |
+| EX12-T02 | Schema and REST contract tests | PASS | TDD RED and GREEN verified; 9/9 contract tests passed |
+| EX12-T03 | Database connection and schema | IN PROGRESS | Connection module and schema implemented; persisted schema verification pending |
+| EX12-T04 | Atomic endorsement endpoint | IN PROGRESS | Mock-based API contract passed; real MongoDB verification pending |
+| EX12-T05 | Seed and manual API verification | IN PROGRESS | Idempotent seed script implemented; execution pending |
 | EX12-T06 | Atomic concurrency verification | TODO | 50 concurrent requests |
 | EX12-T07 | Final regression and documentation | TODO | Final verification |
 
