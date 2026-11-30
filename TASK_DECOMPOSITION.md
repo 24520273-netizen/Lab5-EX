@@ -14,7 +14,7 @@
 | Exercise 2.2: MongoDB Change Streams & Token-Verified API | DONE |
 | Exercise 3.1: WebMCP Read-Only Tools | DONE |
 | Exercise 3.2: Human-in-the-Loop Consent & llms.txt | DONE |
-| Sprint 3: Real-Time Agentic Web Chat Workspace | TODO |
+| Sprint 3: Real-Time Agentic Web Chat Workspace | IN PROGRESS |
 
 ## Status Definitions
 

@@ -1414,3 +1414,38 @@ in the tested implementation and execution paths.
 Final status: DONE.
 
 Sprint 3 remains outside this exercise.
+
+## Sprint 3 - Integration Baseline Inspection
+
+- Baseline commit count: 48.
+- Previous frontend tests: 177/177 PASS.
+- Previous backend tests: 31/31 PASS.
+- Previous total: 208/208 PASS.
+- Exercise 3.2 native approval and cancellation: PASS.
+- Exercise 3.2 MongoDB persistence: PASS.
+- Exercise 3.2 Network inspection: PASS.
+- Exercise 3.2 two-client realtime delivery: PASS.
+- Existing Message Change Stream supports insert events.
+- Resume token, reconnect and cleanup implementation present.
+- Existing reducer deduplicates messages by stable ID.
+- Chat aria-live polite present.
+- CSS Modules confirmation dialog present.
+- Deprecated dependency scan: no matches.
+- Tracked sensitive filename scan: no matches.
+
+## Supplementary Contract Gap
+
+The inherited Message Change Stream monitors message inserts.
+
+The supplementary Sprint evidence insert/update stream
+has not yet been implemented.
+
+This is a newly assessed integration requirement,
+not an observed AI implementation failure.
+
+Sprint-specific regression, supplementary stream verification,
+20-message native WebSocket verification, Lighthouse,
+manual accessibility and full history secret scanning
+remain pending.
+
+No existing verified production implementation was rewritten.
