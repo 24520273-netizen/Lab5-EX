@@ -6,6 +6,7 @@
 const tabs = [
   { id: 'reels', label: 'Reels' },
   { id: 'evidence', label: 'Evidence' },
+  { id: 'chat', label: 'Chat' },
   { id: 'telemetry', label: 'Telemetry' },
 ]
 

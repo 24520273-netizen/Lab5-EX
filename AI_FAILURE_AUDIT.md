@@ -874,7 +874,7 @@ been implemented.
 
 - Command: npm.cmd run test.
 - RED phase: VERIFIED.
-- GREEN phase: PENDING.
+- GREEN phase: VERIFIED (134/134 automated tests passed).
 - Real Pusher connection verification: PENDING.
 - Real 20-message WebSocket verification: PENDING.
 - Real Firebase Google Login: PENDING.
@@ -883,3 +883,83 @@ Mock-based tests do not establish real service connectivity.
 
 Intentional RED failures are controlled TDD failures,
 not AI hallucinations.
+
+## EX21-AF-01 - Stale Navigation Button Count
+
+- Exercise: 2.1.
+- Classification: Actual AI Integration Failure.
+- Phase: Step 2 - Chat Integration.
+- Affected file: Exercise-2.1/src/App.test.jsx.
+- Observed result: 125 passed, 1 failed.
+
+### Failure Prompt
+
+Integrate the Chat tab while preserving the existing
+application and regression test suite.
+
+### Root Cause
+
+The AI-generated navigation integration added a Chat
+button without updating the existing exact button-count
+assertion in App.test.jsx.
+
+The test expected three navigation buttons, but
+the updated navigation contained four.
+
+### Corrected Diff
+
+    - ).toHaveLength(3)
+    + ).toHaveLength(4)
+
+### Correction
+
+Update the exact navigation button count to match
+the expanded navigation contract.
+
+Preserve the existing accessibility assertions.
+
+No tests were removed, skipped or weakened.
+
+### Verification
+
+- Existing and new logic tests: 126/126 passed.
+- Lint: PASS.
+- Production build: PASS.
+
+### Prevention
+
+Inspect existing UI assertions before modifying
+navigation structures or adding new controls.
+
+## EX21-OBS-01 - Browser WebSocket Cleanup Observation
+
+- Exercise: 2.1.
+- Phase: Step 2 - Browser integration.
+- Classification: Observed runtime warning; root cause unconfirmed.
+
+### Observation
+
+Chrome DevTools reported a WebSocket closing before
+connection establishment and subsequent CLOSING or
+CLOSED state errors.
+
+The user reported that the errors disappeared after
+the browser recheck.
+
+### Assessment
+
+React StrictMode or connection cleanup may explain
+the transient errors, but the root cause has not
+been conclusively established.
+
+No implementation changes were made solely to hide
+these warnings.
+
+### Verification
+
+- React StrictMode retained.
+- Automated tests: 134/134 passed.
+- ESLint: PASS.
+- Production build: PASS.
+- Real WebSocket lifecycle verification: PENDING.
+- Real Firebase Google authentication: PENDING.

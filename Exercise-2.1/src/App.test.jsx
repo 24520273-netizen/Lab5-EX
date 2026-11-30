@@ -116,7 +116,7 @@ describe('Demonstration UI', () => {
 
     expect(
       within(navigation).getAllByRole('button')
-    ).toHaveLength(3)
+    ).toHaveLength(4)
 
     expect(
       screen.getByRole('button', { name: 'Toggle theme' })

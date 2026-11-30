@@ -3,7 +3,8 @@ import { ReelsFeed } from './components/ReelsFeed'
 import ThemeToggle from './components/ThemeToggle'
 import Navigation from './components/Navigation'
 import StateDisplay from './components/StateDisplay'
-import { useAppState } from './context/useAppContext'
+import { useAppState, useAppDispatch } from './context/useAppContext'
+import { ChatRoom } from './components/ChatRoom'
 
 function DashboardSummary() {
   const { evidenceList, pageSize } = useAppState()
@@ -38,7 +39,17 @@ function DashboardSummary() {
 }
 
 function DashboardContent() {
-  const { activeTab } = useAppState()
+  const { activeTab, messagesByRoom } = useAppState()
+  const dispatch = useAppDispatch()
+
+  if (activeTab === 'chat') {
+    return (
+      <ChatRoom
+        messagesByRoom={messagesByRoom}
+        dispatch={dispatch}
+      />
+    )
+  }
 
   if (activeTab === 'reels') {
     return <ReelsFeed />
@@ -106,7 +117,7 @@ export default function App() {
       <header className="dashboard-header">
         <div className="dashboard-brand">
           <p className="eyebrow dashboard-kicker">
-            UIT-S3T / Lab 5 / Exercise 1.1
+            UIT-S3T / Lab 5 / Exercise 2.1
           </p>
 
           <h1>#JusticeForHimassTanVuu</h1>
@@ -130,7 +141,7 @@ export default function App() {
       </main>
 
       <footer className="dashboard-footer">
-        UIT-S3T | Lab 5 - Exercise 1.1 | Synthetic demonstration
+        UIT-S3T | Lab 5 - Exercise 2.1 | Synthetic demonstration
       </footer>
     </div>
   )

@@ -29,6 +29,36 @@ function clampCurrentPage(state, requestedPage) {
 }
 
 export function appReducer(state, action) {
+  if (action.type === 'APPEND_MESSAGE') {
+    const message = action.payload
+
+    if (
+      !message ||
+      typeof message._id !== 'string' ||
+      !message._id.trim() ||
+      typeof message.roomId !== 'string' ||
+      !['telemetry', 'general'].includes(message.roomId) ||
+      typeof message.text !== 'string'
+    ) {
+      return state
+    }
+
+    const messagesByRoom = state.messagesByRoom ?? {}
+    const messages = messagesByRoom[message.roomId] ?? []
+
+    if (messages.some(item => item._id === message._id)) {
+      return state
+    }
+
+    return {
+      ...state,
+      messagesByRoom: {
+        ...messagesByRoom,
+        [message.roomId]: [...messages, message],
+      },
+    }
+  }
+
   switch (action.type) {
     case 'TOGGLE_THEME':
       return {
