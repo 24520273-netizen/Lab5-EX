@@ -1051,3 +1051,18 @@ to environment variable presence.
 - Out-of-scope categories are not claimed as tested.
 
 Generate with AI. Verify with Engineering.
+
+## EX22-CR-01 - Authenticated Chat TDD
+
+- Classification: Controlled Reproduction.
+- Exercise: 2.2.
+- RED phase: 13 expected failures.
+- Root cause: intentional skeleton implementations.
+- Real MongoDB Change Stream probe: PASS.
+- Replica Set PRIMARY: verified.
+- Firebase Admin initialization: PASS.
+- Real Firebase token verification: PENDING.
+- Real Pusher broadcasting: PENDING.
+- GREEN phase: PENDING.
+
+Intentional RED failures are not actual AI failures.

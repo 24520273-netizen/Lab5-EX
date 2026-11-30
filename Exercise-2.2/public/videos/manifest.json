@@ -1,0 +1,41 @@
+{
+  "source": "Original synthetic FFmpeg testsrc2 patterns, no player footage or audio. Generated and decoded with FFmpeg; metadata verified with ffprobe.",
+  "videos": [
+    {
+      "file": "reel-01.mp4",
+      "codec_name": "h264",
+      "width": 360,
+      "height": 640,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "60/1",
+      "duration": "5.000000",
+      "nb_frames": "300",
+      "bytes": 564607,
+      "sha256": "c48cde0ab0d2a0b7f4b94985bb7ece921e3cffba07dd8cc4213e3b003328e5f4"
+    },
+    {
+      "file": "reel-02.mp4",
+      "codec_name": "h264",
+      "width": 360,
+      "height": 640,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "60/1",
+      "duration": "5.000000",
+      "nb_frames": "300",
+      "bytes": 590299,
+      "sha256": "c9c1520ee6d7d76475fbde78bfcc8cdd14dd58e0c87cb4282ebcedce3cf4dbd6"
+    },
+    {
+      "file": "reel-03.mp4",
+      "codec_name": "h264",
+      "width": 360,
+      "height": 640,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "60/1",
+      "duration": "5.000000",
+      "nb_frames": "300",
+      "bytes": 564850,
+      "sha256": "fe478cb1dd4aaad8c7a374b50bea9793ce41752e539986ede1131de6ac01f4f3"
+    }
+  ]
+}
