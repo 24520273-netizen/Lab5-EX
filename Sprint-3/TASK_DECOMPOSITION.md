@@ -143,12 +143,12 @@ Do not invent rate limits or unsupported API endpoints.
 | SP3-T06 | Read-only WebMCP integration | PASS - native Chrome |
 | SP3-T07 | Consent-gated WebMCP integration | PASS - native execution and application consent |
 | SP3-T08 | Native 20-message realtime verification | Publish PASS; delivery: PASS; socket: PASS; database: PASS |
-| SP3-T09 | Dual accessibility verification | TODO |
-| SP3-T10 | Lighthouse desktop and mobile | TODO |
+| SP3-T09 | Dual accessibility verification | PASS - manually verified |
+| SP3-T10 | Lighthouse desktop and mobile | PASS - 100/100 both |
 | SP3-T11 | Final regression, lint and build | PASS - 211 tests |
-| SP3-T12 | Secret scanning and governance audit | TODO |
-| SP3-T13 | Live Defense preparation | TODO |
-| SP3-T14 | Final Lab documentation | TODO |
+| SP3-T12 | Secret scanning and governance audit | PASS - baseline 50 commits |
+| SP3-T13 | Live Defense preparation | DONE - rehearsal checklist prepared |
+| SP3-T14 | Final Lab documentation | DONE |
 
 ## Commit Plan
 

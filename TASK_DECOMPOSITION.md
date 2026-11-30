@@ -14,7 +14,7 @@
 | Exercise 2.2: MongoDB Change Streams & Token-Verified API | DONE |
 | Exercise 3.1: WebMCP Read-Only Tools | DONE |
 | Exercise 3.2: Human-in-the-Loop Consent & llms.txt | DONE |
-| Sprint 3: Real-Time Agentic Web Chat Workspace | IN PROGRESS |
+| Sprint 3: Real-Time Agentic Web Chat Workspace | PASS - documented verification scope |
 
 ## Status Definitions
 
@@ -25,7 +25,7 @@
 
 ## Current Task Decomposition
 
-See Exercise-1.1/TASK_DECOMPOSITION.md for current tasks. Previous exercise and Sprint 1 task documents remain available in their respective folders.
+See Sprint-3/TASK_DECOMPOSITION.md for final integration tasks. Previous exercise and Sprint 1 task documents remain available in their respective folders.
 
 ## Scope
 

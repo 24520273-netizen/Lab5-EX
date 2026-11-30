@@ -210,3 +210,28 @@ Verification status: DONE.
 
 See [Exercise 3.2](Exercise-3.2/README.md)
 and [test evidence](Exercise-3.2/TEST_EVIDENCE.md).
+
+## Lab 5 - Final Verification
+
+The repository contains eight exercises and three
+integration sprints.
+
+Final integrated workspace: [Sprint 3](Sprint-3/README.md).
+
+- Final integrated automated tests: 211/211.
+- Frontend and backend lint: PASS.
+- Production build: PASS.
+- Desktop Lighthouse accessibility: 100/100.
+- Mobile Lighthouse accessibility: 100/100.
+- Native WebMCP tools: verified.
+- Human consent: verified.
+- Realtime stress verification: 20 unique messages.
+- Active Pusher WebSocket: one per client.
+- MongoDB persistence: verified.
+- Manual accessibility: PASS - manually verified.
+- Baseline Git history secret scan: PASS.
+
+See the Sprint 3 README for documented verification
+scope and remaining security or reliability limitations.
+
+Final status: PASS - documented verification scope
